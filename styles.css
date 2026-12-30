@@ -33,7 +33,7 @@
   --shadow-lg: 0 10px 30px rgba(15, 23, 42, 0.1);
 
   --sidebar-w: 256px;
-  --topbar-h: 64px;
+  --topbar-h: 72px;
   --bottom-nav-h: 68px;
 }
 
@@ -80,6 +80,31 @@ html, body {
   padding: 6px 10px 22px;
   border-bottom: 1px solid var(--border);
   margin-bottom: 16px;
+}
+
+.brand.brand-large {
+  justify-content: center;
+  padding: 4px 6px 16px;
+  margin-bottom: 14px;
+}
+
+.brand-logo-full {
+  width: 196px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 14px;
+  object-fit: contain;
+}
+
+.mobile-logo-large {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  object-fit: contain;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
 }
 
 .brand-icon {
