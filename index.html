@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Mi SecreFlow" />
+  <title>Mi SecreFlow · Secretaria de Nutrición Clínica</title>
+  <link rel="icon" type="image/png" href="assets/logo-secreflow.png?v=2" />
+  <link rel="apple-touch-icon" href="assets/logo-secreflow.png?v=2" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+  <!-- PDF.js para lectura privada de PDFs de Facturación 100% en el navegador -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+  <!-- Tesseract.js para OCR de fotos sin API key -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Desktop / iPad Landscape -->
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="assets/logo-secreflow.png?v=2" alt="Mi SecreFlow" class="brand-icon" style="object-fit:cover; padding:0; background:#f8fafc; border:1px solid var(--border);" />
+        <div class="brand-text">
+          <h1>Mi SecreFlow</h1>
+          <span>Asistente Nutrición Clínica</span>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-btn active" data-view="dashboard">
+          <span class="nav-emoji">🏠</span> Inicio
+        </button>
+        <button class="nav-btn" data-view="planes">
+          <span class="nav-emoji">🥗</span> Planes Alimentarios
+        </button>
+        <button class="nav-btn" data-view="facturacion">
+          <span class="nav-emoji">🧾</span> Soporte y Facturación
+        </button>
+        <button class="nav-btn" data-view="presupuestos">
+          <span class="nav-emoji">💰</span> Pedidos y Presupuestos
+        </button>
+        <button class="nav-btn" data-view="stock">
+          <span class="nav-emoji">📦</span> Stock Enteral
+          <span class="nav-badge" id="sidebarStockAlert" style="display:none;">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div id="cloudStatusPill" class="badge badge-neutral" style="justify-content:center; padding:6px 10px; cursor:pointer;" onclick="App.syncFromCloud(true)">
+          📱 Modo local (sin nube)
+        </div>
+        <div class="prof-chip" id="sidebarProfInfo">
+          <strong>Lic. Javier Verde</strong>
+          <span>Lic. en Nutrición · MP 3220</span>
+        </div>
+        <button class="btn btn-secondary btn-sm btn-block" id="btnOpenSettings">
+          ⚙️ Configuración y Nube
+        </button>
+      </div>
+    </aside>
+
+    <!-- Mobile Header -->
+    <header class="mobile-header">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <img src="assets/logo-secreflow.png?v=2" alt="Mi SecreFlow" class="brand-icon" style="width:36px;height:36px;border-radius:10px;object-fit:cover;padding:0;background:#f8fafc;border:1px solid var(--border);" />
+        <div>
+          <strong style="font-size:15px;display:block;line-height:1.1;">Mi SecreFlow</strong>
+          <span style="font-size:11px;color:var(--text-light);">Nutrición Clínica</span>
+        </div>
+      </div>
+      <button class="btn btn-secondary btn-sm" id="btnOpenSettingsMobile">⚙️ Config</button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <!-- ==================== VISTA 1: INICIO / DASHBOARD ==================== -->
+      <section id="view-dashboard" class="view active">
+        <div class="page-header">
+          <div>
+            <h2>Hola, <span id="dashProfName">Lic. Javier Verde</span></h2>
+            <p>Tu secretaria digital lista en Mac, iPad y celular. Elegí con qué actividad arrancar hoy.</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-primary" onclick="App.navigate('planes')">⚡ Nuevo Plan Al Instante</button>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:20px;">
+          <div class="pillar-card" onclick="App.navigate('planes')">
+            <div class="pillar-icon teal">🥗</div>
+            <h3>1. Planes Alimentarios al Instante</h3>
+            <p>Generá planes personalizados a partir de tu base real (Hiperproteico, Semisólido, Semilíquido, Blando, etc.), anamnesis del paciente y guías clínicas ESPEN/ASPEN.</p>
+            <span class="pillar-cta">Crear plan ahora →</span>
+          </div>
+
+          <div class="pillar-card" onclick="App.navigate('facturacion')">
+            <div class="pillar-icon blue">🧾</div>
+            <h3>2. Registro de Pacientes con Soporte y Control de Facturación</h3>
+            <p>Llevá tu registro de pacientes con soporte (NE/NP, diagnóstico, obra social, cama, foto) y cruzá el PDF de liquidación contra tus registros o evoluciones.</p>
+            <span class="pillar-cta">Abrir registro y facturación →</span>
+          </div>
+
+          <div class="pillar-card" onclick="App.navigate('stock')">
+            <div class="pillar-icon amber">📦</div>
+            <h3>3. Stock Activo Fórmulas Enterales</h3>
+            <p>Dictá o escribí tus fórmulas enterales disponibles: SecreFlow las clasifica por tipo dietoterápico y las ordena automáticamente por fecha de vencimiento (FEFO).</p>
+            <span class="pillar-cta">Gestionar stock →</span>
+          </div>
+        </div>
+
+        <div class="pillar-card" onclick="App.navigate('presupuestos')" style="margin-bottom:20px; flex-direction:row; align-items:center; justify-content:space-between; flex-wrap:wrap;">
+          <div style="display:flex; align-items:center; gap:14px;">
+            <div class="pillar-icon teal">💰</div>
+            <div>
+              <h3>4. Pedidos a Obra Social y Presupuestos (+30% automático)</h3>
+              <p style="margin-top:2px;">Generá presupuestos y pedidos de soporte nutricional (fórmula + set de infusión + honorarios) con tu base de precios actualizada.</p>
+            </div>
+          </div>
+          <span class="pillar-cta">Armar pedido / presupuesto →</span>
+        </div>
+
+        <div class="grid-4" style="margin-bottom:20px;">
+          <div class="stat-card primary">
+            <div class="stat-label">Planes Guardados</div>
+            <div class="stat-value" id="kpiPlanesCount">0</div>
+            <div class="stat-sub">En tu historial local</div>
+          </div>
+          <div class="stat-card success">
+            <div class="stat-label">Stock Enteral Total</div>
+            <div class="stat-value" id="kpiStockTotal">0</div>
+            <div class="stat-sub" id="kpiStockTipos">0 lotes activos</div>
+          </div>
+          <div class="stat-card danger">
+            <div class="stat-label">Por Vencer (&lt; 60 días)</div>
+            <div class="stat-value" id="kpiStockCritico">0</div>
+            <div class="stat-sub">Prioridad de uso FEFO</div>
+          </div>
+          <div class="stat-card warning">
+            <div class="stat-label">Última Conciliación</div>
+            <div class="stat-value" id="kpiFactPendientes">—</div>
+            <div class="stat-sub" id="kpiFactSub">Sin cruces recientes</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">📋 Últimos Planes Generados</div>
+              <button class="btn btn-soft btn-sm" onclick="App.navigate('planes')">Ver todos</button>
+            </div>
+            <div id="dashRecentPlans"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">⏳ Próximos Vencimientos Enterales</div>
+              <button class="btn btn-soft btn-sm" onclick="App.navigate('stock')">Ir al stock</button>
+            </div>
+            <div id="dashExpiringStock"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VISTA 2: PLANES ALIMENTARIOS E INFORMES ==================== -->
+      <section id="view-planes" class="view">
+        <div class="page-header no-print">
+          <div>
+            <h2>🥗 Planes Alimentarios e Informes Médicos</h2>
+            <p>Usá los mismos datos del paciente para generar el <strong>Plan Alimentario</strong> o el <strong>Informe de Devolución para el Médico</strong> con tu membrete y pie oficial.</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-secondary" id="btnToggleHistory">📂 Historial (<span id="plansHistoryCount">0</span>)</button>
+            <button class="btn btn-soft" id="btnAiEnhance" title="Usa tu API key de Gemini (opcional) para adaptar el texto a la anamnesis">✨ Personalizar con IA</button>
+            <button class="btn btn-primary" id="btnPrintPlan">🖨️ Imprimir / Guardar PDF</button>
+          </div>
+        </div>
+
+        <!-- Selector de Documento: Plan Alimentario vs Informe para el Médico -->
+        <div class="card no-print" style="padding:12px 16px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+          <div class="tabs" id="docModeTabs">
+            <button type="button" class="tab-btn active" data-docmode="plan">🥗 Plan Alimentario</button>
+            <button type="button" class="tab-btn" data-docmode="informe">🩺 Informe para el Médico</button>
+          </div>
+          <span style="font-size:12.5px; color:var(--text-muted);">
+            Ambos documentos incluyen automáticamente tu <strong>membrete</strong> y <strong>pie de página oficial</strong>.
+          </span>
+        </div>
+
+        <!-- Historial colapsable -->
+        <div class="card no-print" id="plansHistoryPanel" style="display:none;">
+          <div class="card-header">
+            <div class="card-title">📂 Planes Guardados Recientemente</div>
+            <button class="btn btn-secondary btn-sm" onclick="document.getElementById('plansHistoryPanel').style.display='none'">Cerrar</button>
+          </div>
+          <div id="plansHistoryList"></div>
+        </div>
+
+        <div class="split-layout">
+          <!-- Panel Izquierdo: Formulario rápido -->
+          <div class="card no-print">
+            <!-- Cuadro de Nota Rápida / Dictado de Consulta -->
+            <div class="transcribe-box" style="padding:14px; margin-bottom:16px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
+                <strong style="font-size:13.5px; color:var(--primary);">🎙️ Dictado / Nota Rápida de Consulta</strong>
+                <button type="button" class="btn btn-secondary btn-sm mic-btn" id="btnVoiceConsulta">🎙️ Dictar</button>
+              </div>
+              <textarea id="pNotaRapida" rows="3" placeholder="Escribí o dictá como hablás con el paciente: nombre, DNI, peso, talla, laboratorio (Hb, Hto, glucemia, albúmina, PCR...), VGS, tipo de plan, suplementos o lo que no le gusta..."></textarea>
+              <div style="display:flex; gap:8px; margin-top:8px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary btn-sm" style="flex:1;" id="btnParseConsulta">⚡ Interpretar y Completar Todo</button>
+              </div>
+            </div>
+
+            <div class="card-header">
+              <div class="card-title">⚡ Datos del Paciente y Tipo de Plan</div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Nombre y Apellido del Paciente</label>
+                <input type="text" id="pNombre" placeholder="Ej: Juan Carlos Pochettino" />
+              </div>
+              <div class="form-group">
+                <label>DNI <small>(opc.)</small></label>
+                <input type="text" id="pDni" placeholder="Ej: 20.856.013" />
+              </div>
+            </div>
+
+            <div class="form-row-3">
+              <div class="form-group">
+                <label>Edad (años)</label>
+                <input type="number" id="pEdad" placeholder="72" min="1" max="120" />
+              </div>
+              <div class="form-group">
+                <label>Peso actual (kg)</label>
+                <input type="number" id="pPeso" placeholder="68" step="0.1" min="20" max="250" />
+              </div>
+              <div class="form-group">
+                <label>Talla (cm)</label>
+                <input type="number" id="pTalla" placeholder="168" min="100" max="230" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Peso habitual (kg) <small>(opc.)</small></label>
+                <input type="number" id="pPesoHab" placeholder="Ej: 78" step="0.1" />
+              </div>
+              <div class="form-group">
+                <label>Objetivo Kcal/día <small>(auto si vacío)</small></label>
+                <input type="number" id="pKcalCustom" placeholder="Auto según peso" step="50" />
+              </div>
+            </div>
+
+            <!-- Tira de cálculos automáticos -->
+            <div class="calc-strip" id="planCalcStrip">
+              <div class="calc-item"><span>IMC</span><strong id="calcImc">—</strong></div>
+              <div class="calc-item"><span>% Pérd. Peso</span><strong id="calcPerdida">—</strong></div>
+              <div class="calc-item"><span>Kcal sugeridas</span><strong id="calcKcal">—</strong></div>
+              <div class="calc-item"><span>Prot. sugeridas</span><strong id="calcProt">—</strong></div>
+            </div>
+
+            <div class="form-group">
+              <label>Tipo de Plan Base (de tu base de datos)</label>
+              <select id="pPerfil">
+                <option value="hiperproteico">Hiperproteico (Base: Menu Hiperproteico)</option>
+                <option value="hipercalorico_hiperproteico">Hipercalórico + Hiperproteico (Base: Menú Mirta + Hiperproteico)</option>
+                <option value="semisolido">Semisólido / Procesado (Base: Plan Cappelletti 1600 kcal)</option>
+                <option value="semiliquido">Líquido / Semilíquido Completo (Base: Plan Semilíquido)</option>
+                <option value="blando_bajo_residuos">Blando / Bajo en Residuos (Base: Plan Santomero)</option>
+                <option value="diabetico">Control Glucémico / Diabetes (Guías ADA/SAD)</option>
+                <option value="hiposodico">Hiposódico / Cardioprotector DASH (Guías AHA/SAC)</option>
+              </select>
+            </div>
+
+            <div class="form-group" id="formatoPlanGroup">
+              <label>Formato de entrega del Plan</label>
+              <select id="pFormato">
+                <option value="semanal_detallado">Menú Semanal 7 días detallado (con Kcal y Prot.)</option>
+                <option value="tabla_semanal">Tabla Semanal Compacta (estilo Menú Mirta)</option>
+                <option value="opciones">Plan por Opciones Intercambiables (estilo Hiperproteico)</option>
+              </select>
+            </div>
+
+            <!-- Campos específicos para Informe de Valoración y Abordaje (Modelo CRITERIA) -->
+            <div id="informeFieldsGroup" style="display:none; background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:12px; margin-bottom:13px;">
+              <div style="font-size:13px; font-weight:700; color:#1b7a58; margin-bottom:10px;">🩺 Datos del Informe Médico (Modelo CRITERIA)</div>
+
+              <div class="form-group">
+                <label>Título del Informe</label>
+                <input type="text" id="infTitulo" value="INFORME DE VALORACIÓN Y ABORDAJE NUTRICIONAL PREQUIRÚRGICO" placeholder="Ej: INFORME DE VALORACIÓN Y ABORDAJE NUTRICIONAL" />
+              </div>
+
+              <div class="form-group">
+                <label>Situación clínica</label>
+                <input type="text" id="infSituacion" placeholder="Ej: En plan de cirugía digestiva mayor" />
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Clasificación VGS</label>
+                  <select id="infVgs">
+                    <option value="VGS A">VGS A (Bien nutrido)</option>
+                    <option value="VGS B">VGS B (Desnutrición moderada / riesgo)</option>
+                    <option value="VGS C">VGS C (Desnutrición grave)</option>
+                    <option value="">Sin consignar</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Suplementación específica <small>(opc.)</small></label>
+                  <input type="text" id="infSuplementacion" placeholder="Ej: Inmunonutrientes 5 días previos a cirugía" />
+                </div>
+              </div>
+
+              <details style="margin-top:6px;">
+                <summary style="font-size:12.5px; font-weight:700; color:#1b365d; cursor:pointer; padding:4px 0;">🧪 2. Evaluación bioquímica (cargar laboratorio)</summary>
+                <div style="margin-top:8px;" class="form-row">
+                  <div class="form-group"><label>Hemograma</label><input type="text" id="labHemograma" placeholder="Ej: Normal" /></div>
+                  <div class="form-group"><label>Hemoglobina</label><input type="text" id="labHb" placeholder="Ej: 15" /></div>
+                  <div class="form-group"><label>Hematocrito</label><input type="text" id="labHto" placeholder="Ej: 41" /></div>
+                  <div class="form-group"><label>Glucemia</label><input type="text" id="labGlucemia" placeholder="Ej: 105" /></div>
+                  <div class="form-group"><label>Proteína C reactiva (PCR)</label><input type="text" id="labPcr" placeholder="Ej: 0,8" /></div>
+                  <div class="form-group"><label>Ferremia</label><input type="text" id="labFerremia" placeholder="Ej: 90" /></div>
+                  <div class="form-group"><label>Ferritina</label><input type="text" id="labFerritina" placeholder="Ej: 273" /></div>
+                  <div class="form-group"><label>Insulina</label><input type="text" id="labInsulina" placeholder="Ej: 7,6" /></div>
+                  <div class="form-group"><label>Vitamina B12</label><input type="text" id="labB12" placeholder="Ej: 360" /></div>
+                  <div class="form-group"><label>Albúmina</label><input type="text" id="labAlbumina" placeholder="Ej: 4,07" /></div>
+                  <div class="form-group"><label>Proteínas totales</label><input type="text" id="labProtTotales" placeholder="Ej: 6,8" /></div>
+                  <div class="form-group"><label>Otro parámetro (Nombre: Valor)</label><input type="text" id="labOtro" placeholder="Ej: Vitamina D: 32" /></div>
+                </div>
+              </details>
+            </div>
+
+            <div class="form-group">
+              <label>Condiciones clínicas / Suplementación (tocá para activar)</label>
+              <div class="chip-grid" id="anamnesisChips"></div>
+            </div>
+
+            <div class="form-group">
+              <label>Alimentos que NO le gustan / Excluir <small>(se reemplazan solos en el menú)</small></label>
+              <input type="text" id="pExclusiones" placeholder="Ej: mate cocido, pollo, pescado, banana..." />
+            </div>
+
+            <div class="form-group">
+              <label>Datos de Anamnesis / Diagnóstico / Preferencias / Alergias</label>
+              <textarea id="pAnamnesis" placeholder="Ej: No le gusta mate cocido y pollo. Diagnóstico nutricional, tolerancia digestiva, medicación, suplemento indicado..."></textarea>
+            </div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-primary" style="flex:1;" id="btnGeneratePlan">⚡ Generar Plan al Instante</button>
+              <button class="btn btn-soft" id="btnSavePlan">💾 Guardar</button>
+            </div>
+          </div>
+
+          <!-- Panel Derecho: Vista previa editable y lista para PDF -->
+          <div>
+            <div class="no-print" style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+              <span style="font-size:12.5px; color:var(--text-muted);">
+                💡 <strong>Tip:</strong> Podés hacer clic en cualquier comida del plan para editarla antes de imprimir o guardar PDF.
+              </span>
+              <button class="btn btn-secondary btn-sm" id="btnCopyPlanText">📋 Copiar texto</button>
+            </div>
+
+            <div class="plan-doc" id="planPreview">
+              <!-- Se renderiza dinámicamente -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VISTA 3: REGISTRO DE PACIENTES CON SOPORTE Y CONTROL DE FACTURACIÓN ==================== -->
+      <section id="view-facturacion" class="view">
+        <div class="page-header no-print">
+          <div>
+            <h2>🧾 Registro de Pacientes con Soporte y Control de Facturación</h2>
+            <p>Llevá el registro de tus pacientes con soporte nutricional (NE / NP, diagnóstico, cama, fechas) y corroborá tu facturación.</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-secondary" id="btnPrintFact">🖨️ Imprimir / PDF</button>
+          </div>
+        </div>
+
+        <!-- Selector de Sub-módulo -->
+        <div class="card no-print" style="padding:12px 16px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+          <div class="tabs" id="factModeTabs">
+            <button type="button" class="tab-btn active" data-factmode="registro">📋 Registro de Pacientes con Soporte (<span id="regCountBadge">0</span>)</button>
+            <button type="button" class="tab-btn" data-factmode="cruce">🔍 Control de Facturación (Cruce PDFs)</button>
+          </div>
+          <span style="font-size:12.5px; color:var(--text-muted);">
+            Podés cruzar tu <strong>Registro de Pacientes con Soporte</strong> directo contra el PDF de liquidación.
+          </span>
+        </div>
+
+        <!-- ===== SUB-VISTA A: REGISTRO PROPIO DE PACIENTES ===== -->
+        <div id="factSubRegistro">
+          <div class="card no-print">
+            <div class="card-header">
+              <div class="card-title">➕ Registrar Paciente / Soporte Nutricional</div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <label class="btn btn-soft btn-sm" style="margin:0; cursor:pointer;" title="Sacá una foto con el celu/iPad o subí una imagen de tu hoja/pantalla">
+                  📷 Sacar Foto y Transcribir
+                  <input type="file" id="fileFotoRegistro" accept="image/*" capture="environment" style="display:none;" />
+                </label>
+                <button type="button" class="btn btn-secondary btn-sm" id="btnExportRegExcel">📊 Exportar Excel</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btnExportRegCsv">📥 CSV</button>
+                <button type="button" class="btn btn-primary btn-sm" id="btnPrintReg">🖨️ Imprimir / PDF</button>
+              </div>
+            </div>
+
+            <!-- Estado de escaneo de foto -->
+            <div id="fotoScanBox" style="display:none; background:#f0fdfa; border:1px solid #99f6e4; border-radius:10px; padding:12px; margin-bottom:14px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+                <div style="display:flex; align-items:center; gap:10px;">
+                  <img id="fotoScanThumb" src="" alt="Vista previa" style="width:52px; height:52px; object-fit:cover; border-radius:8px; border:1px solid #cbd5e1;" />
+                  <div>
+                    <strong id="fotoScanStatus" style="font-size:13.5px; color:#0f766e;">Procesando foto...</strong>
+                    <div id="fotoScanSub" style="font-size:12px; color:var(--text-muted);">Leyendo nombre, obra social, NE/NP, cama y fechas</div>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('fotoScanBox').style.display='none'">Cerrar</button>
+              </div>
+              <div id="fotoScanResults" style="margin-top:10px;"></div>
+            </div>
+
+            <!-- Pegar bloque de datos directo del sistema de la clínica -->
+            <div style="background:#f8fafc; border:1px dashed var(--border-strong); border-radius:10px; padding:12px; margin-bottom:14px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
+                <label for="regClinicPaste" style="margin:0; font-size:12.5px; font-weight:700; color:var(--primary);">📋 Pegar datos del sistema de la clínica (autocompleta todo)</label>
+                <button type="button" class="btn btn-soft btn-sm" id="btnParseClinicReg">⚡ Autocompletar</button>
+              </div>
+              <textarea id="regClinicPaste" rows="2" placeholder="Pegá acá el bloque copiado del sistema (DNI, Apellido Nombre, Fecha Nac., Edad, Sexo, Nº Afiliado, Financ., Plan)..."></textarea>
+            </div>
+
+            <div class="form-row-3">
+              <div class="form-group">
+                <label>Fecha inicio (hoy)</label>
+                <input type="date" id="regFechaInicio" />
+              </div>
+              <div class="form-group">
+                <label>Nombre y Apellido</label>
+                <input type="text" id="regPaciente" placeholder="Ej: Pérez, Héctor" />
+              </div>
+              <div class="form-group">
+                <label>Obra Social</label>
+                <input type="text" id="regObraSocial" list="obrasSocialesList" placeholder="Ej: OSDE, PAMI, APROSS..." />
+                <datalist id="obrasSocialesList">
+                  <option value="OSDE"></option>
+                  <option value="PAMI"></option>
+                  <option value="APROSS"></option>
+                  <option value="Swiss Medical"></option>
+                  <option value="Galeno"></option>
+                  <option value="Sancor Salud"></option>
+                  <option value="Medifé"></option>
+                  <option value="OMINT"></option>
+                  <option value="Federada Salud"></option>
+                  <option value="Jerárquicos Salud"></option>
+                  <option value="Particular"></option>
+                </datalist>
+              </div>
+            </div>
+
+            <div class="form-row-3">
+              <div class="form-group">
+                <label>Tipo de Soporte</label>
+                <select id="regTipo">
+                  <option value="Nutrición Enteral">Nutrición Enteral (NE)</option>
+                  <option value="Nutrición Parenteral">Nutrición Parenteral (NP)</option>
+                  <option value="Mixta (NE + NP)">Mixta (NE + NP)</option>
+                  <option value="Interconsulta / Oral">Interconsulta / Oral</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Cama / Habitación</label>
+                <input type="text" id="regCama" placeholder="Ej: UTI 4 / Hab 205" />
+              </div>
+              <div class="form-group">
+                <label>Fecha de fin <small>(dejar vacío si sigue activo)</small></label>
+                <input type="date" id="regFechaFin" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Diagnóstico</label>
+              <input type="text" id="regDiagnostico" placeholder="Ej: ACV isquémico con disfagia / Postoperatorio cirugía digestiva / Sepsis..." />
+            </div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <button type="button" class="btn btn-primary" id="btnAddRegistro">➕ Guardar en mi Registro</button>
+              <button type="button" class="btn btn-secondary" id="btnCancelEditReg" style="display:none;">Cancelar edición</button>
+              <button type="button" class="btn btn-soft" id="btnAddAndUseForOrder">💰 Usar para Pedidos</button>
+              <button type="button" class="btn btn-secondary" id="btnUseRegForCross">🔍 Cruzar con Liquidación →</button>
+            </div>
+          </div>
+
+          <div class="grid-4" style="margin-bottom:16px;">
+            <div class="stat-card primary">
+              <div class="stat-label">Total Registrados</div>
+              <div class="stat-value" id="regKpiTotal">0</div>
+              <div class="stat-sub">En tu listado</div>
+            </div>
+            <div class="stat-card success">
+              <div class="stat-label">🟢 Activos (Sin Fin)</div>
+              <div class="stat-value" id="regKpiActivos">0</div>
+              <div class="stat-sub">En seguimiento actual</div>
+            </div>
+            <div class="stat-card warning">
+              <div class="stat-label">💧 Enteral / Parenteral</div>
+              <div class="stat-value" id="regKpiNeNp">0 / 0</div>
+              <div class="stat-sub">NE vs NP</div>
+            </div>
+            <div class="stat-card primary">
+              <div class="stat-label">📅 Días Acumulados</div>
+              <div class="stat-value" id="regKpiDias">0</div>
+              <div class="stat-sub">Total jornadas de soporte</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="print-only" style="border-bottom:2px solid #0f766e; padding-bottom:10px; margin-bottom:14px;">
+              <h2 style="font-size:18px; color:#0f172a;">REGISTRO DE PACIENTES CON SOPORTE NUTRICIONAL</h2>
+              <div style="font-size:12px; color:#475569; margin-top:2px;" id="regPrintMeta"></div>
+            </div>
+
+            <div class="card-header">
+              <div class="tabs no-print" id="regFilterTabs">
+                <button type="button" class="tab-btn active" data-regfilter="all">Todos</button>
+                <button type="button" class="tab-btn" data-regfilter="activos">🟢 Activos</button>
+                <button type="button" class="tab-btn" data-regfilter="finalizados">✅ Finalizados</button>
+              </div>
+              <input type="text" id="regSearch" class="no-print" placeholder="Buscar paciente, OS o cama..." style="max-width:240px;" />
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Fecha Inicio</th>
+                    <th>Paciente</th>
+                    <th>Diagnóstico</th>
+                    <th>Obra Social</th>
+                    <th>Soporte</th>
+                    <th>Cama</th>
+                    <th>Fecha Fin</th>
+                    <th>Días</th>
+                    <th class="no-print">Acción</th>
+                  </tr>
+                </thead>
+                <tbody id="regTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== SUB-VISTA B: CRUCE DE 2 PDFs ===== -->
+        <div id="factSubCruce" style="display:none;">
+          <div class="no-print" style="display:flex; justify-content:flex-end; gap:8px; margin-bottom:14px; flex-wrap:wrap;">
+            <button class="btn btn-soft btn-sm" id="btnLoadFromReg">📋 Cargar mi Registro como Evoluciones</button>
+            <button class="btn btn-secondary btn-sm" id="btnLoadFactDemo">🧪 Probar con Ejemplo</button>
+            <button class="btn btn-secondary btn-sm" id="btnExportFactCsv" disabled>📥 Exportar Cruce CSV</button>
+          </div>
+
+          <div class="grid-2 no-print">
+            <!-- Archivo 1: Liquidación de la Clínica -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">📄 1. Liquidación de la Clínica</div>
+                <span class="badge badge-neutral" id="badgeFileLiq">Sin cargar</span>
+              </div>
+              <div class="dropzone" id="dropLiq">
+                <input type="file" id="fileLiq" accept=".pdf,.csv,.txt" />
+                <div class="dropzone-icon">🏦</div>
+                <h4>Subí el PDF de Liquidación</h4>
+                <p>Tocá aquí o arrastrá tu archivo PDF, CSV o TXT</p>
+              </div>
+              <details style="margin-top:10px;">
+                <summary style="font-size:12.5px; color:var(--primary); cursor:pointer; font-weight:600;">O pegar texto de la liquidación manualmente</summary>
+                <textarea id="textLiqManual" style="margin-top:8px;" placeholder="Pegá aquí líneas con Apellido Nombre, fecha y/o importe..."></textarea>
+                <button class="btn btn-soft btn-sm" style="margin-top:6px;" id="btnParseLiqManual">Cargar texto pegado</button>
+              </details>
+            </div>
+
+            <!-- Archivo 2: Evoluciones del Sistema -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">🩺 2. Tus Evoluciones (PDF o tu Registro)</div>
+                <span class="badge badge-neutral" id="badgeFileEvo">Sin cargar</span>
+              </div>
+              <div class="dropzone" id="dropEvo">
+                <input type="file" id="fileEvo" accept=".pdf,.csv,.txt" />
+                <div class="dropzone-icon">📋</div>
+                <h4>Subí el PDF de Evoluciones</h4>
+                <p>O tocá "Cargar mi Registro como Evoluciones" arriba</p>
+              </div>
+              <details style="margin-top:10px;">
+                <summary style="font-size:12.5px; color:var(--primary); cursor:pointer; font-weight:600;">O pegar texto de evoluciones manualmente</summary>
+                <textarea id="textEvoManual" style="margin-top:8px;" placeholder="Pegá aquí tu listado de pacientes evolucionados..."></textarea>
+                <button class="btn btn-soft btn-sm" style="margin-top:6px;" id="btnParseEvoManual">Cargar texto pegado</button>
+              </details>
+            </div>
+          </div>
+
+          <div class="card no-print" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:14px;">
+              <label style="display:flex; align-items:center; gap:6px; margin:0; cursor:pointer;">
+                <input type="checkbox" id="chkMatchByDate" /> Exigir coincidencia de fecha además del paciente
+              </label>
+              <label style="display:flex; align-items:center; gap:6px; margin:0; cursor:pointer;">
+                <input type="checkbox" id="chkFuzzyMatch" checked /> Coincidencia inteligente (tolera tildes y orden Apellido/Nombre)
+              </label>
+            </div>
+            <button class="btn btn-primary" id="btnRunReconcile">🔍 Corroborar Archivos Ahora</button>
+          </div>
+
+          <!-- Resultados de conciliación -->
+          <div id="factResultsContainer" style="display:none;">
+            <div class="grid-4" style="margin-bottom:16px;">
+              <div class="stat-card success">
+                <div class="stat-label">✅ Conciliados</div>
+                <div class="stat-value" id="resMatched">0</div>
+                <div class="stat-sub">Evolucionados y liquidados</div>
+              </div>
+              <div class="stat-card danger">
+                <div class="stat-label">⚠️ Sin Liquidar (Reclamo)</div>
+                <div class="stat-value" id="resMissingLiq">0</div>
+                <div class="stat-sub">Evolucionados no cobrados</div>
+              </div>
+              <div class="stat-card warning">
+                <div class="stat-label">🔍 Sin Evolución</div>
+                <div class="stat-value" id="resMissingEvo">0</div>
+                <div class="stat-sub">Liquidados sin registro tuyo</div>
+              </div>
+              <div class="stat-card primary">
+                <div class="stat-label">💰 Total Liquidado</div>
+                <div class="stat-value" id="resTotalAmount">$0</div>
+                <div class="stat-sub" id="resDiffCounts">0 registros cruzados</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="tabs no-print" id="factTabs">
+                  <button class="tab-btn active" data-filter="all">Todos</button>
+                  <button class="tab-btn" data-filter="missing_liq">⚠️ Faltan liquidar</button>
+                  <button class="tab-btn" data-filter="matched">✅ Conciliados</button>
+                  <button class="tab-btn" data-filter="missing_evo">🔍 Solo en liquidación</button>
+                </div>
+                <input type="text" id="factSearch" class="no-print" placeholder="Buscar paciente..." style="max-width:240px;" />
+              </div>
+
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Estado</th>
+                      <th>Paciente</th>
+                      <th>Fecha / Detalle Evolución</th>
+                      <th>Liquidación Clínica</th>
+                      <th>Importe</th>
+                    </tr>
+                  </thead>
+                  <tbody id="factTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VISTA 4: PEDIDOS OBRA SOCIAL Y PRESUPUESTOS ==================== -->
+      <section id="view-presupuestos" class="view">
+        <div class="page-header no-print">
+          <div>
+            <h2>💰 Pedidos a Obra Social y Presupuestos</h2>
+            <p>Generá pedidos y presupuestos de soporte nutricional con cálculo automático del <strong>+30%</strong> sobre tu base de precios.</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-soft" id="btnSavePre">💾 Guardar Pedido</button>
+            <button class="btn btn-secondary" id="btnCopyPreText">📋 Copiar texto</button>
+            <button class="btn btn-primary" id="btnPrintPre">🖨️ Imprimir / Guardar PDF</button>
+          </div>
+        </div>
+
+        <div class="card no-print" style="padding:12px 16px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+          <div class="tabs" id="preModeTabs">
+            <button type="button" class="tab-btn active" data-premode="generador">📄 Pedido / Presupuesto</button>
+            <button type="button" class="tab-btn" data-premode="historial">📚 Historial y Prórrogas (<span id="preHistCount">0</span>)</button>
+            <button type="button" class="tab-btn" data-premode="precios">💲 Base de Precios (+30%)</button>
+          </div>
+          <span style="font-size:12.5px; color:var(--text-muted);">
+            Guardá tus pedidos para generar <strong>Prórrogas automáticas</strong> con 1 clic.
+          </span>
+        </div>
+
+        <!-- SUB-VISTA A: GENERADOR DE PEDIDO / PRESUPUESTO -->
+        <div id="preSubGenerador">
+          <div class="split-layout">
+            <div class="card no-print">
+              <div class="card-header">
+                <div class="card-title">📝 Datos del Pedido y Presupuesto</div>
+                <span class="badge badge-info" id="preProrrogaBadge" style="display:none;">Prórroga N° 1</span>
+              </div>
+
+              <!-- Pegar bloque de datos directo del sistema de la clínica -->
+              <div style="background:#f8fafc; border:1px dashed var(--border-strong); border-radius:10px; padding:10px; margin-bottom:12px;">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
+                  <label for="preClinicPaste" style="margin:0; font-size:12px; font-weight:700; color:var(--primary);">📋 Pegar datos del sistema de la clínica</label>
+                  <button type="button" class="btn btn-soft btn-sm" id="btnParseClinicPre">⚡ Autocompletar</button>
+                </div>
+                <textarea id="preClinicPaste" rows="2" placeholder="Pegá acá el bloque copiado del sistema (DNI, Paciente, Fecha Nac., Edad, Sexo, Afiliado, Financ., Plan)..."></textarea>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Tipo de Documento</label>
+                  <select id="preTipoDoc">
+                    <option value="presupuesto">Presupuesto + Pedido Obra Social</option>
+                    <option value="pedido">Solo Pedido Obra Social (sin precios)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Instancia</label>
+                  <select id="preProrrogaNum">
+                    <option value="0">Pedido Inicial</option>
+                    <option value="1">Prórroga N° 1</option>
+                    <option value="2">Prórroga N° 2</option>
+                    <option value="3">Prórroga N° 3</option>
+                    <option value="4">Prórroga N° 4</option>
+                    <option value="5">Prórroga N° 5</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Paciente (Apellido, Nombre)</label>
+                  <input type="text" id="prePaciente" placeholder="Ej: CEROLESE, ELBA RITA" />
+                </div>
+                <div class="form-group">
+                  <label>DNI</label>
+                  <input type="text" id="preDni" placeholder="Ej: 4.521.890" />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Mutual / Obra Social</label>
+                  <input type="text" id="preMutual" list="obrasSocialesList" placeholder="Ej: MUTUAL FEDERADA" />
+                </div>
+                <div class="form-group">
+                  <label>Plan</label>
+                  <input type="text" id="prePlan" placeholder="Ej: PLAN 1 S/I" />
+                </div>
+              </div>
+
+              <div class="form-row-3">
+                <div class="form-group">
+                  <label>N° Afiliado</label>
+                  <input type="text" id="preAfiliado" placeholder="3690802" />
+                </div>
+                <div class="form-group">
+                  <label>Fecha Nac.</label>
+                  <input type="date" id="preFechaNac" />
+                </div>
+                <div class="form-group">
+                  <label>Edad</label>
+                  <input type="text" id="preEdad" placeholder="85 años" />
+                </div>
+              </div>
+
+              <div class="form-row-3">
+                <div class="form-group">
+                  <label>Sexo</label>
+                  <select id="preSexo">
+                    <option value="Femenino">Femenino</option>
+                    <option value="Masculino">Masculino</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Diagnóstico (DX)</label>
+                  <input type="text" id="preDx" placeholder="Ej: ACV HEMORRÁGICO" />
+                </div>
+                <div class="form-group">
+                  <label>Fecha</label>
+                  <input type="date" id="preFecha" />
+                </div>
+              </div>
+
+              <hr style="border:none; border-top:1px solid var(--border); margin:12px 0;" />
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Vía / Modalidad</label>
+                  <select id="preVia">
+                    <option value="por SNG con bomba de infusión">Por SNG con bomba de infusión</option>
+                    <option value="por SNG gravitacional">Por SNG gravitacional</option>
+                    <option value="por gastrostomía (GTT) con bomba de infusión">Por gastrostomía (GTT) con bomba</option>
+                    <option value="por yeyunostomía con bomba de infusión">Por yeyunostomía con bomba</option>
+                    <option value="por vía venosa central / periférica">Por vía venosa (Parenteral)</option>
+                    <option value="por vía oral (suplementación)">Por vía oral (suplementación)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Días de tratamiento</label>
+                  <input type="number" id="preDias" value="7" min="1" max="90" />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Fórmula (con +30% automático)</label>
+                  <select id="preFormula"></select>
+                </div>
+                <div class="form-group">
+                  <label>Unidades por día</label>
+                  <input type="number" id="preUnidadesDia" value="2" min="1" max="20" step="1" />
+                </div>
+              </div>
+
+              <div class="form-group" style="background:var(--surface-alt); padding:10px; border-radius:8px; border:1px solid var(--border);">
+                <label style="display:flex; align-items:center; gap:8px; cursor:pointer; margin-bottom:8px;">
+                  <input type="checkbox" id="preIncludeInsumo" checked /> Incluir Guía / Set de Infusión (+30%)
+                </label>
+                <select id="preInsumo"></select>
+              </div>
+
+              <div class="form-group" style="background:var(--surface-alt); padding:10px; border-radius:8px; border:1px solid var(--border); margin-bottom:0;">
+                <label style="display:flex; align-items:center; gap:8px; cursor:pointer; margin-bottom:8px;">
+                  <input type="checkbox" id="preIncludeHon" checked /> Incluir Honorarios / Seguimiento Nutricional
+                </label>
+                <select id="preHonorarios"></select>
+              </div>
+            </div>
+
+            <!-- Vista Previa Oficial IMRC -->
+            <div>
+              <div class="no-print" style="margin-bottom:8px; font-size:12.5px; color:var(--text-muted);">
+                💡 Podés hacer clic en cualquier dato o monto de la hoja para editarlo antes de imprimir / guardar PDF.
+              </div>
+              <div class="plan-doc" id="prePreview"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-VISTA B: HISTORIAL Y PRÓRROGAS DE PEDIDOS -->
+        <div id="preSubHistorial" style="display:none;">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">📚 Historial de Pedidos y Presupuestos</div>
+              <input type="text" id="preHistSearch" class="no-print" placeholder="Buscar paciente, DNI o mutual..." style="max-width:260px;" />
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Instancia</th>
+                    <th>Período</th>
+                    <th>Paciente / DNI</th>
+                    <th>Mutual</th>
+                    <th>Fórmula y Cant.</th>
+                    <th>Total</th>
+                    <th class="no-print">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="preHistTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-VISTA C: BASE DE DATOS DE PRECIOS (+30%) -->
+        <div id="preSubPrecios" style="display:none;">
+          <div class="card no-print">
+            <div class="card-header">
+              <div class="card-title">➕ Agregar Producto / Insumo / Honorario</div>
+            </div>
+            <div class="form-row-3">
+              <div class="form-group">
+                <label>Nombre del Producto / Servicio</label>
+                <input type="text" id="newProdNombre" placeholder="Ej: FRESUBIN ENERGY HP" />
+              </div>
+              <div class="form-group">
+                <label>Categoría</label>
+                <select id="newProdCat">
+                  <option value="Fórmula">Fórmula</option>
+                  <option value="Insumo">Insumo (Guía/Set/Sonda)</option>
+                  <option value="Seguimiento">Seguimiento / Honorarios</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Unidad</label>
+                <select id="newProdUnidad">
+                  <option value="c/u">c/u (por unidad)</option>
+                  <option value="por día">por día</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row-3">
+              <div class="form-group">
+                <label>Precio Costo / Lista ($)</label>
+                <input type="number" id="newProdCosto" placeholder="26923" min="0" step="100" />
+              </div>
+              <div class="form-group">
+                <label>Recargo (%)</label>
+                <input type="number" id="newProdMargen" value="30" min="0" max="200" />
+              </div>
+              <div class="form-group" style="display:flex; align-items:flex-end;">
+                <button type="button" class="btn btn-primary btn-block" id="btnAddPriceProduct">Agregar a Base de Precios</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">💲 Catálogo de Precios (Costo + % Recargo = Precio Presupuesto)</div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Producto / Servicio</th>
+                    <th>Categoría</th>
+                    <th>Precio Costo ($)</th>
+                    <th>Recargo (%)</th>
+                    <th>Precio Final (+%)</th>
+                    <th>Acción</th>
+                  </tr>
+                </thead>
+                <tbody id="preciosTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VISTA 5: STOCK ACTIVO FÓRMULAS ENTERALES ==================== -->
+      <section id="view-stock" class="view">
+        <div class="page-header no-print">
+          <div>
+            <h2>📦 Stock Activo de Fórmulas Enterales</h2>
+            <p>Transcribí o dictá cantidades y vencimientos: ordenado automáticamente por fecha más próxima (FEFO).</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-soft" id="btnCopyStockWa">💬 Copiar para WhatsApp</button>
+            <button class="btn btn-secondary" id="btnExportStockCsv">📥 CSV</button>
+            <button class="btn btn-primary" id="btnPrintStock">🖨️ Planilla PDF</button>
+          </div>
+        </div>
+
+        <!-- Transcriptor Inteligente (Voz o Texto Rápido) -->
+        <div class="transcribe-box no-print">
+          <div class="card-header" style="margin-bottom:8px;">
+            <div class="card-title">🎙️ Carga Rápida por Dictado o Texto Libre</div>
+            <button class="btn btn-secondary btn-sm mic-btn" id="btnVoiceStock">🎙️ Dictar por voz</button>
+          </div>
+          <p style="font-size:13px; color:var(--text-muted); margin-bottom:10px;">
+            Escribí o dictá varias fórmulas juntas separadas por coma o salto de línea. SecreFlow reconoce la fórmula, su categoría dietoterápica, cantidad y vencimiento.
+          </p>
+          <textarea id="stockQuickInput" rows="3" placeholder="Ejemplo:
+12 Fresubin Energy venc 05/2027
+8 Osmolite HN vence 15/02/2027 lote A45
+6 Fortisip Max vainilla 08/2027
+4 Glucerna RTH marzo 2027"></textarea>
+          <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+            <button class="btn btn-primary" id="btnTranscribeStock">⚡ Transcribir y Sumar al Stock</button>
+            <button class="btn btn-secondary btn-sm" id="btnFillStockExample">Ver ejemplo</button>
+          </div>
+        </div>
+
+        <!-- Carga Manual Estructurada -->
+        <details class="card no-print">
+          <summary style="font-weight:700; cursor:pointer; font-size:15px;">➕ Agregar o Editar Fórmula Manualmente</summary>
+          <div style="margin-top:14px;">
+            <div class="form-row-3">
+              <div class="form-group">
+                <label>Fórmula Enteral (catálogo o libre)</label>
+                <input type="text" id="stNombre" list="formulasCatalogList" placeholder="Ej: Fresubin Energy" />
+                <datalist id="formulasCatalogList"></datalist>
+              </div>
+              <div class="form-group">
+                <label>Categoría Dietoterápica</label>
+                <select id="stCategoria"></select>
+              </div>
+              <div class="form-group">
+                <label>Presentación / Sabor</label>
+                <input type="text" id="stPresentacion" placeholder="Ej: EasyBag 500 ml / Vainilla" />
+              </div>
+            </div>
+            <div class="form-row-3">
+              <div class="form-group">
+                <label>Cantidad (unidades)</label>
+                <input type="number" id="stCantidad" value="1" min="0" />
+              </div>
+              <div class="form-group">
+                <label>Fecha de Vencimiento</label>
+                <input type="date" id="stVencimiento" />
+              </div>
+              <div class="form-group">
+                <label>Lote / Ubicación <small>(opc.)</small></label>
+                <input type="text" id="stLote" placeholder="Ej: Depósito UTI / Lote 223" />
+              </div>
+            </div>
+            <button class="btn btn-primary" id="btnAddStockManual">Agregar al Stock</button>
+          </div>
+        </details>
+
+        <!-- KPIs de Stock -->
+        <div class="grid-4" style="margin-bottom:16px;">
+          <div class="stat-card primary">
+            <div class="stat-label">Total Unidades</div>
+            <div class="stat-value" id="stKpiUnidades">0</div>
+            <div class="stat-sub" id="stKpiLotes">0 lotes registrados</div>
+          </div>
+          <div class="stat-card danger">
+            <div class="stat-label">🔴 Vencido / &lt; 30 días</div>
+            <div class="stat-value" id="stKpiRojo">0</div>
+            <div class="stat-sub">Revisar / Usar urgente</div>
+          </div>
+          <div class="stat-card warning">
+            <div class="stat-label">🟠 Próximo (30–90 días)</div>
+            <div class="stat-value" id="stKpiAmarillo">0</div>
+            <div class="stat-sub">Prioridad FEFO</div>
+          </div>
+          <div class="stat-card success">
+            <div class="stat-label">🟢 En Fecha (&gt; 90 días)</div>
+            <div class="stat-value" id="stKpiVerde">0</div>
+            <div class="stat-sub">Stock saludable</div>
+          </div>
+        </div>
+
+        <!-- Tabla de Stock Ordenada por Vencimiento -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📊 Inventario Activo (Ordenado por Vencimiento · FEFO)</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;" class="no-print">
+              <select id="stFilterCat" style="width:auto; min-width:180px;">
+                <option value="all">Todas las categorías</option>
+              </select>
+              <input type="text" id="stSearch" placeholder="Buscar fórmula o lote..." style="width:auto; min-width:170px;" />
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Estado Venc.</th>
+                  <th>Vencimiento</th>
+                  <th>Fórmula Enteral</th>
+                  <th>Tipo Dietoterápico</th>
+                  <th>Cantidad</th>
+                  <th>Lote / Obs.</th>
+                  <th class="no-print">Acción</th>
+                </tr>
+              </thead>
+              <tbody id="stockTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation (iPhone / iPad Portrait) -->
+    <nav class="bottom-nav">
+      <button class="active" data-view="dashboard">
+        <span class="nav-emoji">🏠</span>Inicio
+      </button>
+      <button data-view="planes">
+        <span class="nav-emoji">🥗</span>Planes
+      </button>
+      <button data-view="facturacion">
+        <span class="nav-emoji">🧾</span>Soporte
+      </button>
+      <button data-view="presupuestos">
+        <span class="nav-emoji">💰</span>Pedidos
+      </button>
+      <button data-view="stock">
+        <span class="nav-emoji">📦</span>Stock
+      </button>
+    </nav>
+  </div>
+
+  <!-- Modal Configuración y Backup -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal">
+      <div class="card-header">
+        <div class="card-title">⚙️ Configuración de Mi SecreFlow</div>
+        <button class="btn btn-secondary btn-sm" id="btnCloseSettings">✕</button>
+      </div>
+
+      <div class="form-group">
+        <label>Nombre Profesional (aparece en la firma de los planes)</label>
+        <input type="text" id="cfgNombre" />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Título</label>
+          <input type="text" id="cfgTitulo" />
+        </div>
+        <div class="form-group">
+          <label>Matrícula</label>
+          <input type="text" id="cfgMatricula" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="cfgEmail" />
+        </div>
+        <div class="form-group">
+          <label>Teléfono / WhatsApp (opc.)</label>
+          <input type="text" id="cfgTelefono" placeholder="+54 358 ..." />
+        </div>
+      </div>
+
+      <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
+
+      <div class="form-group">
+        <label>☁️ Nube Google Sheets (igual que HOSPIFLOW · $0)</label>
+        <input type="text" id="cfgCloudUrl" placeholder="https://script.google.com/macros/s/.../exec" />
+        <small style="color:var(--text-light); display:block; margin-top:4px;">
+          Pegá la URL de tu Web App de Apps Script (archivo <code>cloud/Codigo.gs</code>) para sincronizar planes y stock automáticamente entre Mac, iPad y celular.
+        </small>
+        <div style="display:flex; gap:8px; margin-top:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-soft btn-sm" id="btnSyncNow">🔄 Sincronizar ahora</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btnPushAllCloud">⬆️ Subir datos locales a la nube</button>
+        </div>
+      </div>
+
+      <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
+
+      <div class="form-group">
+        <label>✨ API Key de Gemini (Opcional, para personalización avanzada con IA)</label>
+        <input type="password" id="cfgGeminiKey" placeholder="AIza... (se guarda solo en tu dispositivo)" />
+        <small style="color:var(--text-light); display:block; margin-top:4px;">
+          Sin API key, Mi SecreFlow igual genera todos los planes al instante con tu base clínica y guías ESPEN.
+        </small>
+      </div>
+
+      <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
+
+      <div class="form-group">
+        <label>🔄 Backup / Sincronizar entre Mac, iPad y Celu</label>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
+          <button class="btn btn-soft btn-sm" id="btnExportBackup">📤 Exportar Backup JSON</button>
+          <label class="btn btn-secondary btn-sm" style="margin:0; cursor:pointer;">
+            📥 Importar Backup JSON
+            <input type="file" id="fileImportBackup" accept=".json" style="display:none;" />
+          </label>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:18px;">
+        <button class="btn btn-secondary" id="btnCloseSettings2">Cancelar</button>
+        <button class="btn btn-primary" id="btnSaveSettings">Guardar Cambios</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de notificaciones -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Scripts de Mi SecreFlow -->
+  <script src="js/data-planes.js"></script>
+  <script src="js/data-formulas.js"></script>
+  <script src="js/planes.js"></script>
+  <script src="js/facturacion.js"></script>
+  <script src="js/presupuestos.js"></script>
+  <script src="js/stock.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
