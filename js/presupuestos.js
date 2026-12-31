@@ -173,7 +173,7 @@ window.PresupuestosModule = (() => {
     });
     document.getElementById("preHistSearch").addEventListener("input", renderHistoryTable);
     document.getElementById("btnAddPriceProduct").addEventListener("click", addPriceProduct);
-    document.getElementById("btnPrintPre").addEventListener("click", () => App.printView("view-presupuestos"));
+    document.getElementById("btnPrintPre").addEventListener("click", () => App.printView("view-facturacion"));
     document.getElementById("btnCopyPreText").addEventListener("click", () => {
       const txt = document.getElementById("prePreview").innerText;
       navigator.clipboard.writeText(txt).then(() => App.toast("Pedido / Presupuesto copiado"));
@@ -639,7 +639,10 @@ window.PresupuestosModule = (() => {
 
   // Cargar un paciente directo desde el Registro de Pacientes con Soporte
   function loadPatientFromRegistro(reg) {
-    App.navigate("presupuestos");
+    App.navigate("facturacion");
+    if (window.FacturacionModule && FacturacionModule.switchFactMode) {
+      FacturacionModule.switchFactMode("presupuestos");
+    }
     switchPreMode("generador");
     document.getElementById("preProrrogaNum").value = "0";
     document.getElementById("prePaciente").value = reg.paciente || "";

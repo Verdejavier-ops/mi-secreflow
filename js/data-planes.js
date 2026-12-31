@@ -561,6 +561,504 @@ window.SECREFLOW_DB = {
         { desc: "Omelette de 2 huevos con champiñones/zapallito y queso sin sal + ensalada verde. Postre: Banana.", kcal: 410, prot: 22 },
         { desc: "Zapallitos rellenos con carne magra, cebolla, pimiento y ricota sin sal gratinados. Postre: Ensalada de frutas.", kcal: 445, prot: 30 }
       ]
+    },
+
+    adecuada_gi: {
+      id: "adecuada_gi",
+      nombre: "Adecuada Gastrointestinal (Alta)",
+      subtitulo: "SELECCIÓN ALIMENTARIA DE ALTA · ADECUADA GASTROINTESTINAL",
+      fuente: "Base Drive: Adecuada Gastrointestinal.docx",
+      kcalKg: [24, 28],
+      protKg: [1.0, 1.3],
+      fraccionamiento: "6 comidas pequeñas y fraccionadas",
+      criterio: "Alimentación de fácil digestibilidad y protección de la mucosa gástrica, priorizando carnes blancas/magras sin costra de tostación, vegetales cocidos sin fibras irritantes, aceites puros en crudo e infusiones suaves a temperatura templada.",
+      evidencia: "Dietoterapia Gastrointestinal Clínica: fraccionamiento en 6 tomas pequeñas, evitar grasas cocidas/frituras, estimulantes gástricos (café, mate cebado, alcohol, picantes, chocolate, menta) y temperaturas extremas.",
+      recomendaciones: [
+        "Realizar 6 comidas pequeñas durante el día en un ambiente relajado, masticando correctamente cada bocado.",
+        "No acostarse inmediatamente después de comer: esperar al menos 30 minutos.",
+        "Elegir cocciones al vapor, hervidas, al horno o a la plancha SIN formar costra ni tostación; usar aceite puro SIEMPRE en crudo.",
+        "Condimentar con hierbas aromáticas suaves (orégano, laurel, tomillo, salvia, jengibre) y evitar temperaturas extremas.",
+        "Beber agua natural como bebida principal; las infusiones (té/mate cocido) claras y preferentemente cortadas con leche tibia."
+      ],
+      evitar: [
+        "Frituras, salteados, comidas copiosas, embutidos, fiambres, chacinados y vísceras.",
+        "Coles, repollo, cebolla cruda, choclo y vegetales crudos flatulentos.",
+        "Café, mate cebado, gaseosas, bebidas cola, alcohol, chocolate, menta y condimentos picantes/fuertes."
+      ],
+      desayunos: [
+        { desc: "Infusión clara de té o mate cocido cortada con leche tibia + 2 tostadas de pan blanco con queso port salut/senda.", kcal: 270, prot: 12 },
+        { desc: "Leche tibia con infusión suave + galletitas de agua con queso untable y mermelada suave.", kcal: 265, prot: 10 },
+        { desc: "Yogur firme (según tolerancia) + galletitas tipo vainillas o Bay Biscuit.", kcal: 250, prot: 9 },
+        { desc: "Té claro con leche tibia + 2 rodajas de pan con queso barra/port salut.", kcal: 275, prot: 12 },
+        { desc: "Mate cocido claro con leche tibia + galletitas tipo maná o porteñitas con queso untable.", kcal: 265, prot: 10 },
+        { desc: "Leche tibia con infusión suave + tostadas con queso untable y mermelada de durazno.", kcal: 260, prot: 10 },
+        { desc: "Yogur firme + 2 tostadas de pan blanco con queso senda.", kcal: 270, prot: 12 }
+      ],
+      mediaManana: [
+        { desc: "1 manzana al horno o en compota.", kcal: 105, prot: 1 },
+        { desc: "Yogur firme (150 g) según tolerancia.", kcal: 130, prot: 6 },
+        { desc: "1 banana madura pisada o entera.", kcal: 110, prot: 1 },
+        { desc: "Durazno al natural (2 mitades).", kcal: 100, prot: 1 },
+        { desc: "Galletitas de agua (4 u) con queso untable.", kcal: 150, prot: 5 },
+        { desc: "Pera al natural o en compota.", kcal: 100, prot: 1 },
+        { desc: "Gelatina con compota de manzana.", kcal: 95, prot: 2 }
+      ],
+      almuerzos: [
+        { desc: "Pechuga de pollo hervida o al horno sin costra (120 g) + puré de calabaza y zanahoria con aceite crudo. Postre: Manzana cocida.", kcal: 440, prot: 32 },
+        { desc: "Filete de merluza al vapor o al horno suave (140 g) + arroz blanco bien cocido con queso port salut y aceite crudo. Postre: Durazno al natural.", kcal: 460, prot: 31 },
+        { desc: "Fideos secos de harina fina bien cocidos con queso untable y pollo desmenuzado tierno. Postre: Pera al natural.", kcal: 470, prot: 28 },
+        { desc: "Carne vacuna magra a la cacerola/vapor (110 g) + puré de anquito y papa chica con aceite crudo. Postre: Banana madura.", kcal: 455, prot: 30 },
+        { desc: "Soufflé suave de zapallito pelado y zanahoria con huevo (1 u) y queso + arroz blanco. Postre: Compota de manzana.", kcal: 430, prot: 22 },
+        { desc: "Pollo sin piel al horno suave (120 g) + polenta blanda con queso port salut y aceite crudo. Postre: Durazno al natural.", kcal: 465, prot: 32 },
+        { desc: "Pescado al horno sin costra (140 g) + puré mixto de zapallo y batata chica con aceite crudo. Postre: Pera al natural.", kcal: 445, prot: 30 }
+      ],
+      meriendas: [
+        { desc: "Té claro con leche tibia + galletitas de agua con queso untable.", kcal: 240, prot: 9 },
+        { desc: "Mate cocido claro con leche tibia + pan con queso port salut.", kcal: 260, prot: 11 },
+        { desc: "Yogur firme (según tolerancia) + vainillas.", kcal: 235, prot: 9 },
+        { desc: "Infusión clara con leche tibia + tostadas con mermelada suave.", kcal: 240, prot: 8 },
+        { desc: "Leche tibia + galletitas tipo Bay Biscuit.", kcal: 245, prot: 9 },
+        { desc: "Té claro con leche tibia + pan con queso untable y mermelada.", kcal: 250, prot: 9 },
+        { desc: "Yogur firme + 3 galletitas de agua con queso.", kcal: 245, prot: 10 }
+      ],
+      colaciones: [
+        { desc: "Compota de manzana o pera.", kcal: 95, prot: 1 },
+        { desc: "Gelatina suave.", kcal: 50, prot: 2 },
+        { desc: "Durazno al natural (2 mitades).", kcal: 95, prot: 1 },
+        { desc: "1 banana madura chica.", kcal: 95, prot: 1 },
+        { desc: "Flan casero suave (100 g).", kcal: 120, prot: 4 },
+        { desc: "Manzana asada sin piel.", kcal: 100, prot: 1 },
+        { desc: "Pera al natural.", kcal: 95, prot: 1 }
+      ],
+      cenas: [
+        { desc: "Omelette suave (sin freír) de 1 huevo y 1 clara con queso port salut + puré de calabaza. Postre: Pera al natural.", kcal: 390, prot: 22 },
+        { desc: "Pollo tierno al vapor/horno sin costra (110 g) + zapallito pelado y zanahoria cocidos con aceite crudo. Postre: Manzana cocida.", kcal: 380, prot: 29 },
+        { desc: "Sémola o fideos finos bien cocidos con queso untable + soufflé de zanahoria. Postre: Gelatina.", kcal: 410, prot: 18 },
+        { desc: "Merluza al horno suave (130 g) + puré de zapallo y papa chica con aceite crudo. Postre: Durazno al natural.", kcal: 400, prot: 29 },
+        { desc: "Budín suave de zapallo, zanahoria, huevo y queso + 1 porción chica de pollo. Postre: Compota de pera.", kcal: 415, prot: 27 },
+        { desc: "Carne magra picada bien cocida (100 g) + arroz blanco con queso untable. Postre: Manzana asada.", kcal: 430, prot: 28 },
+        { desc: "Pollo al horno sin piel ni costra (110 g) + puré de anquito y zapallito pelado con aceite crudo. Postre: Banana.", kcal: 395, prot: 29 }
+      ]
+    },
+
+    diverticulitis: {
+      id: "diverticulitis",
+      nombre: "Diverticulitis (1° Etapa · Alta)",
+      subtitulo: "SELECCIÓN ALIMENTARIA DE ALTA · 1° ETAPA DIVERTICULITIS",
+      fuente: "Base Drive: Diverticulitis.doc",
+      kcalKg: [24, 28],
+      protKg: [1.0, 1.3],
+      fraccionamiento: "5 a 6 comidas diarias · Sin semillas ni cáscaras",
+      criterio: "Plan de 1° etapa post-diverticulitis con lácteos deslactosados/descremados, carnes magras sin costra, vegetales y frutas seleccionados estrictamente SIN piel ni semillas, cereales suaves y abundante hidratación.",
+      evidencia: "Guías de Gastroenterología / Nutrición Clínica (1° Etapa Post-Diverticulitis): dieta baja en fibra insoluble y libre de semillas enteras, cáscaras, irritantes mucosos y frituras hasta resolución inflamatoria; luego progresión gradual de fibra según control.",
+      recomendaciones: [
+        "Utilizar leche deslactosada (mejor tolerada) y yogur/quesos descremados (port salut light, queso untable descremado).",
+        "Consumir vegetales y frutas estrictamente pelados y SIN semillas (anquito, calabaza, pulpa de zapallito verde sin piel ni semillas, zanahoria, tomate sin piel ni semillas).",
+        "Consumir 1 porción de carne magra del tamaño de la palma por día, evitando formación de costra.",
+        "Usar 2 cucharadas medianas de aceite puro en crudo al día; evitar frituras y salteados.",
+        "Consumir abundante líquido (agua como bebida principal; líquidos frescos en ayunas ayudan a regular el tránsito)."
+      ],
+      evitar: [
+        "Semillas enteras (chía, lino, sésamo, tomate con semillas, zapallito con semillas, panificados con semillas enteras).",
+        "Condimentos irritantes: pimentón, pimienta, mostaza, ajo, nuez moscada, hinojo y picantes.",
+        "Café, mate cebado, gaseosas, bebidas cola, alcohol, chocolate, menta y frituras."
+      ],
+      desayunos: [
+        { desc: "Infusión (té o mate cocido) con leche deslactosada + galletas de arroz con queso untable descremado y mermelada permitida.", kcal: 255, prot: 10 },
+        { desc: "Yogur descremado firme + 2 rodajas de pan sin semillas enteras con queso port salut light.", kcal: 265, prot: 13 },
+        { desc: "Té o malta con leche deslactosada + tostadas con queso untable descremado.", kcal: 250, prot: 10 },
+        { desc: "Mate cocido con leche deslactosada + galletas de arroz con queso port salut light y mermelada de durazno.", kcal: 260, prot: 11 },
+        { desc: "Yogur descremado fluido + pan sin semillas con queso untable descremado.", kcal: 255, prot: 11 },
+        { desc: "Té con leche deslactosada + galletitas sin semillas con queso port salut light.", kcal: 260, prot: 11 },
+        { desc: "Leche deslactosada con malta + tostadas con queso untable descremado y mermelada de manzana.", kcal: 255, prot: 10 }
+      ],
+      mediaManana: [
+        { desc: "1 manzana pelada (cocida o rallada) + gelatina light.", kcal: 95, prot: 2 },
+        { desc: "Yogur descremado (150 g).", kcal: 105, prot: 6 },
+        { desc: "1 banana madura.", kcal: 105, prot: 1 },
+        { desc: "1 pera pelada madura.", kcal: 95, prot: 1 },
+        { desc: "Durazno al natural sin azúcar (2 mitades).", kcal: 90, prot: 1 },
+        { desc: "Galletas de arroz (2 u) con queso untable descremado.", kcal: 120, prot: 4 },
+        { desc: "Compota de manzana y pera peladas sin azúcar.", kcal: 95, prot: 1 }
+      ],
+      almuerzos: [
+        { desc: "Pollo sin piel al horno suave sin costra (palma de mano) + puré de anquito y zanahoria con aceite crudo. Postre: Durazno al natural sin azúcar.", kcal: 420, prot: 30 },
+        { desc: "Filete de merluza a la plancha suave (sin costra) + arroz blanco (plato postre) con queso untable descremado y zapallito pelado sin semillas. Postre: Manzana pelada.", kcal: 440, prot: 30 },
+        { desc: "Hamburguesa casera magra al horno suave + terrina de calabaza y zanahoria con aceite crudo. Postre: Gelatina light.", kcal: 410, prot: 28 },
+        { desc: "Fideos de arroz o secos (plato postre) con queso port salut light y pollo desmenuzado + pulpa de zapallito cocida. Postre: Pera pelada.", kcal: 450, prot: 29 },
+        { desc: "Carne roja magra a la cacerola (sin grasa visible) + puré de calabaza con aceite crudo y tomate pelado sin semillas. Postre: Banana.", kcal: 435, prot: 30 },
+        { desc: "Pescado al horno suave + polenta blanda (plato postre) con queso untable descremado y zanahoria cocida. Postre: Durazno al natural.", kcal: 440, prot: 29 },
+        { desc: "Pollo a la cacerola sin piel + soufflé de zapallito pelado sin semillas y calabaza. Postre: Compota de manzana.", kcal: 415, prot: 30 }
+      ],
+      meriendas: [
+        { desc: "Té con leche deslactosada + galletas de arroz con queso untable descremado.", kcal: 225, prot: 9 },
+        { desc: "Yogur descremado + fruta permitida pelada.", kcal: 195, prot: 7 },
+        { desc: "Mate cocido con leche deslactosada + pan sin semillas con queso port salut light.", kcal: 245, prot: 11 },
+        { desc: "Malta con leche deslactosada + galletas de arroz con mermelada.", kcal: 220, prot: 8 },
+        { desc: "Té con leche deslactosada + tostada con queso untable descremado.", kcal: 230, prot: 9 },
+        { desc: "Yogur descremado + 2 galletas de arroz.", kcal: 190, prot: 7 },
+        { desc: "Infusión con leche deslactosada + pan sin semillas con queso port salut light.", kcal: 245, prot: 11 }
+      ],
+      colaciones: [
+        { desc: "Gelatina light a gusto.", kcal: 20, prot: 2 },
+        { desc: "Compota de pera pelada.", kcal: 85, prot: 1 },
+        { desc: "Yogur descremado chico (120 g).", kcal: 85, prot: 5 },
+        { desc: "Durazno al natural sin azúcar.", kcal: 85, prot: 1 },
+        { desc: "Manzana asada sin piel.", kcal: 90, prot: 1 },
+        { desc: "Gelatina light con puré de pera.", kcal: 80, prot: 2 },
+        { desc: "1 banana chica madura.", kcal: 95, prot: 1 }
+      ],
+      cenas: [
+        { desc: "Omelette suave (sin freír, 2-3 huevos/semana) con queso port salut light + puré de calabaza. Postre: Gelatina light.", kcal: 360, prot: 20 },
+        { desc: "Pollo sin piel al vapor/horno suave + zanahoria y zapallito pelado sin semillas cocidos con aceite crudo. Postre: Pera pelada.", kcal: 370, prot: 28 },
+        { desc: "Soufflé de anquito y zanahoria con queso untable descremado + 1 porción chica de pescado. Postre: Manzana cocida.", kcal: 385, prot: 26 },
+        { desc: "Arroz blanco o avena cocida (plato postre) con pulpa de zapallito sin semillas y queso port salut light. Postre: Durazno al natural.", kcal: 390, prot: 17 },
+        { desc: "Carne magra a la plancha suave (sin costra) + puré de calabaza y tomate sin piel ni semillas. Postre: Gelatina light.", kcal: 385, prot: 28 },
+        { desc: "Merluza al horno suave + terrina de zanahoria y anquito con aceite crudo. Postre: Compota de manzana.", kcal: 375, prot: 28 },
+        { desc: "Pollo desmenuzado tierno + puré de zapallito pelado sin semillas y calabaza con queso untable descremado. Postre: Banana.", kcal: 380, prot: 29 }
+      ]
+    },
+
+    renal_alta: {
+      id: "renal_alta",
+      nombre: "Insuficiencia Renal (Alta)",
+      subtitulo: "SELECCIÓN ALIMENTARIA DE ALTA · INSUFICIENCIA RENAL",
+      fuente: "Base Drive: Insuficiencia Renal.doc",
+      kcalKg: [25, 30],
+      protKg: [0.8, 1.0],
+      fraccionamiento: "4 a 5 comidas · Control de Sodio, Potasio y Proteínas",
+      criterio: "Selección alimentaria renal con control de sodio (quesos, panes y masas sin sal), moderación proteica (1 porción de carne tamaño palma/día, 3 huevos/semana) y técnica de remojo + hervido para reducir potasio y sodio en vegetales.",
+      evidencia: "Guías KDOQI / ESPEN (Enfermedad Renal Crónica): ajuste de sodio (<2 g/día), control de potasio mediante selección de frutas/vegetales y remojo + doble cocción en tubérculos y verduras de mayor K+, con aporte energético suficiente para evitar desgaste proteico-energético.",
+      recomendaciones: [
+        "Usar SIEMPRE quesos untables sin sal, galletitas sin sal y masas/panes sin sal; realzar sabor con hierbas (perejil, romero, laurel, salvia, cilantro, orégano, albahaca, comino, azafrán).",
+        "Consumir 1 taza diaria de leche descremada (o 1 pote de yogur en su reemplazo), 1 porción de carne magra tamaño palma/día y hasta 3 huevos por semana.",
+        "Vegetales de menor potasio diarios (1 plato hondo): berenjena sin piel, repollo blanco, coliflor, lechuga, pepino, cebolla, zapallito verde, zucchini, calabaza, tomate sin piel ni semillas.",
+        "Papa, batata, zanahoria, remolacha, espinaca y brócoli (<4 veces/semana): aplicar SIEMPRE remojo previo en heladera cambiando el agua y hervido abundante.",
+        "Preferir frutas bajas en potasio (3/día): manzana, pera, mandarina, sandía, ananá al natural sin almíbar, frutilla, ciruela. Limitar banana, naranja, kiwi y durazno (<3 veces/semana)."
+      ],
+      evitar: [
+        "Sal de mesa, fiambres, embutidos, quesos duros/salados, caldos en cubo, enlatados y panificados con sal.",
+        "Sales dietéticas con cloruro de potasio (sal de potasio).",
+        "Exceso de frutas/vegetales ricos en potasio sin técnica de remojo y hervido, y bebidas cola o ricas en fósforo/sodio."
+      ],
+      desayunos: [
+        { desc: "1 taza de leche descremada con té o mate cocido (edulcorante/stevia) + 2 rodajas de pan sin sal con queso untable descremado sin sal.", kcal: 265, prot: 11 },
+        { desc: "Yogur descremado (1 pote, en reemplazo de leche) + 2 galletitas sin sal con queso untable sin sal.", kcal: 245, prot: 10 },
+        { desc: "Leche descremada con malta + 1 rebanada de pan lactal sin sal con queso untable sin sal y mermelada.", kcal: 260, prot: 10 },
+        { desc: "Té con leche descremada + 4 grisines sin sal con queso untable descremado sin sal.", kcal: 255, prot: 10 },
+        { desc: "Mate cocido con leche descremada + 2 rodajas de pan francés sin sal con queso untable sin sal.", kcal: 265, prot: 11 },
+        { desc: "Yogur descremado + 2 galletitas sin sal.", kcal: 230, prot: 9 },
+        { desc: "Leche descremada con infusión + 2 tostadas de pan sin sal con queso untable sin sal.", kcal: 260, prot: 11 }
+      ],
+      mediaManana: [
+        { desc: "1 manzana mediana.", kcal: 85, prot: 0 },
+        { desc: "1 pera mediana.", kcal: 85, prot: 0 },
+        { desc: "1 mandarina.", kcal: 70, prot: 1 },
+        { desc: "1 porción de sandía o ananá al natural sin almíbar.", kcal: 75, prot: 1 },
+        { desc: "Frutillas frescas (1 compotera).", kcal: 65, prot: 1 },
+        { desc: "2 ciruelas medianas.", kcal: 75, prot: 1 },
+        { desc: "Gelatina light con trozos de manzana.", kcal: 70, prot: 2 }
+      ],
+      almuerzos: [
+        { desc: "Carne magra al horno sin sal (palma de mano, 100 g) + arroz blanco (½ plato) con 1 cda queso untable sin sal + ensalada de lechuga, pepino y tomate sin piel ni semillas con aceite crudo. Postre: Manzana.", kcal: 510, prot: 28 },
+        { desc: "Pollo sin piel a la plancha con romero y laurel (100 g) + polenta sin sal (½ plato) + berenjena sin piel y zapallito hervidos con aceite crudo. Postre: Pera.", kcal: 495, prot: 28 },
+        { desc: "Milanesa al horno sin sal (100 g) + puré de calabaza hervida con aceite crudo + repollo blanco y cebolla. Postre: Mandarina.", kcal: 505, prot: 27 },
+        { desc: "Tallarines sin sal (½ plato) con salsa liviana de tomate sin piel ni semillas, albahaca y 1 cda queso untable sin sal + zucchini al vapor. Postre: Ananá sin almíbar.", kcal: 460, prot: 14 },
+        { desc: "Hamburguesa casera magra sin sal (100 g) + papa remojada y hervida (½ plato) + coliflor hervido con aceite crudo. Postre: Manzana.", kcal: 500, prot: 27 },
+        { desc: "Pescado al horno con perejil y limón (100 g) + arroz blanco (½ plato) + zapallito verde y calabaza hervidos con aceite crudo. Postre: Frutillas.", kcal: 485, prot: 26 },
+        { desc: "Albóndigas magras caseras sin sal (100 g) + ñoquis o ravioles sin sal (½ plato) con salsa suave sin sal. Postre: Pera.", kcal: 515, prot: 27 }
+      ],
+      meriendas: [
+        { desc: "Té o mate cocido con 2 rodajas de pan sin sal y queso untable descremado sin sal.", kcal: 215, prot: 6 },
+        { desc: "Infusión con 2 galletitas sin sal y mermelada.", kcal: 190, prot: 3 },
+        { desc: "Mate cocido con 4 grisines sin sal y queso untable sin sal.", kcal: 210, prot: 6 },
+        { desc: "Té con 1 rebanada de pan sin sal y queso untable sin sal.", kcal: 205, prot: 6 },
+        { desc: "Infusión con stevia + 2 galletitas sin sal + 1 manzana.", kcal: 210, prot: 3 },
+        { desc: "Mate cocido + 2 tostadas sin sal con queso untable sin sal.", kcal: 215, prot: 6 },
+        { desc: "Té + 2 galletitas sin sal con queso untable sin sal.", kcal: 200, prot: 6 }
+      ],
+      colaciones: [
+        { desc: "Gelatina light.", kcal: 20, prot: 2 },
+        { desc: "1 manzana o pera.", kcal: 85, prot: 0 },
+        { desc: "1 mandarina.", kcal: 70, prot: 1 },
+        { desc: "Compota de manzana sin azúcar.", kcal: 80, prot: 0 },
+        { desc: "Gelatina light.", kcal: 20, prot: 2 },
+        { desc: "Frutillas o ciruelas.", kcal: 70, prot: 1 },
+        { desc: "Ananá al natural sin almíbar.", kcal: 75, prot: 1 }
+      ],
+      cenas: [
+        { desc: "Omelette sin sal de 1 huevo con zapallito verde y cebolla + ensalada de lechuga y pepino con aceite crudo. Postre: Pera.", kcal: 370, prot: 13 },
+        { desc: "Canelones o fideos sin sal (½ plato) con relleno de calabaza y 1 cda queso untable sin sal + coliflor hervido. Postre: Manzana.", kcal: 410, prot: 13 },
+        { desc: "Terrina sin sal de berenjena sin piel, calabaza y 1 huevo + arroz blanco (½ plato) con aceite crudo. Postre: Mandarina.", kcal: 400, prot: 14 },
+        { desc: "2 empanadas caseras con masa sin sal de verduras permitidas (zapallito, cebolla, calabaza) + ensalada de lechuga y pepino. Postre: Gelatina light.", kcal: 420, prot: 12 },
+        { desc: "Tortilla al horno sin sal de 1 huevo y zucchini + puré de calabaza hervida con aceite crudo. Postre: Manzana.", kcal: 380, prot: 13 },
+        { desc: "Polenta sin sal (½ plato) con salsa liviana de tomate sin piel ni semillas y queso untable sin sal + ensalada verde. Postre: Pera.", kcal: 405, prot: 12 },
+        { desc: "Arroz blanco (½ plato) salteado con berenjena sin piel, zapallito y puerro hervidos + aceite crudo y hierbas. Postre: Compota de manzana.", kcal: 395, prot: 10 }
+      ]
+    },
+
+    pancreatitis_leve: {
+      id: "pancreatitis_leve",
+      nombre: "Pancreatitis Leve (Plan Transitorio)",
+      subtitulo: "PLAN DE ALIMENTACIÓN TRANSITORIO · PANCREATITIS LEVE (HIPOGRASO)",
+      fuente: "Base Drive: PANCRATITIS LEVE.docx",
+      kcalKg: [22, 26],
+      protKg: [1.1, 1.4],
+      fraccionamiento: "5 comidas livianas · Muy bajo en grasas",
+      criterio: "Plan transitorio estrictamente hipograso para reposo pancreático: lácteos descremados, solo pechuga de pollo sin piel (luego carne vacuna magra), SOLO clara de huevo (sin yema), vegetales cocidos seleccionados y aceite mínimo solo en crudo.",
+      evidencia: "Guías ESPEN (Pancreatitis Aguda Leve): realimentación oral precoz con dieta blanda baja en grasas (<30% o <40–50 g/día en fase transitoria), evitando grasas saturadas, yema, frituras, alcohol y estimulantes pancreáticos.",
+      recomendaciones: [
+        "Respetar estrictamente la selección hipograsa: usar SIEMPRE leche, yogur y queso untable DESCREMADOS.",
+        "Utilizar únicamente la CLARA del huevo (evitar la yema en esta etapa).",
+        "Priorizar pechuga de pollo sin piel (hervida, al horno, plancha o tipo Essen); luego probar tolerancia con carne vacuna magra.",
+        "Usar aceite de maíz o girasol solo en mínima cantidad para condimentar en crudo (NUNCA exponerlo al fuego).",
+        "Condimentar con hierbas suaves (salvia, laurel, orégano, perejil) y beber agua natural o jugos de compotas."
+      ],
+      evitar: [
+        "Leche entera, yogur entero, crema de leche, manteca, margarina, quesos cremosos o de pasta dura y YEMA de huevo.",
+        "Frituras, verduras y frutas crudas, legumbres, vísceras, fiambres, embutidos, picantes y caldos en cubo.",
+        "Alcohol (estrictamente prohibido), bebidas gasificadas, chocolates, cereales integrales y facturas/panificados grasos."
+      ],
+      desayunos: [
+        { desc: "Taza de té liviano (saquito) con leche descremada + 2–3 tostadas de pan blanco desecado al horno con queso untable descremado y mermelada.", kcal: 245, prot: 9 },
+        { desc: "Té liviano con leche descremada + galletitas marineras o de agua con queso untable descremado.", kcal: 240, prot: 9 },
+        { desc: "Yogur descremado (probar tolerancia) + 2 tostadas de pan blanco desecado con mermelada.", kcal: 235, prot: 9 },
+        { desc: "Té liviano con leche descremada + galletitas de agua con queso untable descremado y mermelada de frutas.", kcal: 245, prot: 9 },
+        { desc: "Té liviano con leche descremada + 2 tostadas de pan blanco del día anterior con queso untable descremado.", kcal: 235, prot: 9 },
+        { desc: "Yogur descremado + 3 galletitas marineras con queso untable descremado.", kcal: 240, prot: 10 },
+        { desc: "Té liviano con leche descremada + 2 tostadas de pan blanco desecado con queso untable descremado y mermelada.", kcal: 245, prot: 9 }
+      ],
+      mediaManana: [
+        { desc: "1 manzana al horno sin piel + 1 tostada con queso untable descremado.", kcal: 155, prot: 4 },
+        { desc: "Compota de manzana sin piel + gelatina.", kcal: 110, prot: 2 },
+        { desc: "Compota de pera + 1 tostada con queso untable descremado.", kcal: 155, prot: 4 },
+        { desc: "Gelatina + 1 manzana al horno sin piel.", kcal: 115, prot: 2 },
+        { desc: "Compota de manzana + 2 galletitas de agua con queso untable descremado.", kcal: 150, prot: 4 },
+        { desc: "1 pera en compota + gelatina.", kcal: 105, prot: 2 },
+        { desc: "1 manzana al horno sin piel + 1 tostada con queso untable descremado.", kcal: 155, prot: 4 }
+      ],
+      almuerzos: [
+        { desc: "Pechuga de pollo sin piel hervida o al horno (120 g) + puré de zapallo y papa con queso untable descremado y 1 cdita aceite crudo. Postre: Compota de manzana.", kcal: 410, prot: 31 },
+        { desc: "Pechuga de pollo a la plancha suave (120 g) + arroz blanco con zanahoria y zapallito cocidos al vapor. Postre: Manzana asada sin piel.", kcal: 420, prot: 31 },
+        { desc: "Pechuga de pollo al horno (120 g) + revuelto de zapallito verde con SOLO claras de huevo (2 claras) y queso untable descremado + puré de calabaza. Postre: Gelatina.", kcal: 390, prot: 35 },
+        { desc: "Fideos secos tirabuzón con calabaza y zanahoria cocidas + pollo desmenuzado sin piel (100 g) y queso untable descremado. Postre: Durazno al natural.", kcal: 430, prot: 29 },
+        { desc: "Pechuga de pollo en olla tipo Essen (120 g) + puré mixto de anco y papa con aceite crudo mínimo. Postre: Compota de pera.", kcal: 410, prot: 31 },
+        { desc: "Carne vacuna magra (probar tolerancia, 100 g) al horno suave + puré de calabaza y zanahoria. Postre: Manzana asada.", kcal: 405, prot: 28 },
+        { desc: "Pechuga de pollo hervida (120 g) + arroz blanco con zapallito pelado al vapor y queso untable descremado. Postre: Gelatina.", kcal: 400, prot: 31 }
+      ],
+      meriendas: [
+        { desc: "Té liviano con leche descremada + 2 tostadas de pan blanco desecado con queso untable descremado y mermelada.", kcal: 240, prot: 9 },
+        { desc: "Té liviano con leche descremada + galletitas marineras con queso untable descremado.", kcal: 235, prot: 9 },
+        { desc: "Yogur descremado + 2 tostadas de pan blanco desecado.", kcal: 225, prot: 9 },
+        { desc: "Té liviano con leche descremada + galletitas de agua con mermelada.", kcal: 230, prot: 7 },
+        { desc: "Té liviano con leche descremada + 2 tostadas con queso untable descremado.", kcal: 230, prot: 9 },
+        { desc: "Yogur descremado + galletitas marineras.", kcal: 220, prot: 9 },
+        { desc: "Té liviano con leche descremada + 2 tostadas de pan blanco desecado con queso untable descremado.", kcal: 235, prot: 9 }
+      ],
+      colaciones: [
+        { desc: "Gelatina.", kcal: 40, prot: 2 },
+        { desc: "Compota de manzana sin piel.", kcal: 85, prot: 0 },
+        { desc: "Durazno al natural (2 mitades).", kcal: 85, prot: 1 },
+        { desc: "Compota de pera.", kcal: 85, prot: 0 },
+        { desc: "Gelatina.", kcal: 40, prot: 2 },
+        { desc: "Manzana asada sin piel.", kcal: 90, prot: 0 },
+        { desc: "Jugo de compota + gelatina.", kcal: 65, prot: 2 }
+      ],
+      cenas: [
+        { desc: "Porción chica de pechuga de pollo (90 g) + arroz blanco con calabaza cocida, queso untable descremado y 1 cdita aceite crudo. Postre: Compota de manzana.", kcal: 385, prot: 26 },
+        { desc: "Pechuga de pollo (90 g) + fideos secos tirabuzón con zanahoria y zapallito cocidos. Postre: Gelatina.", kcal: 390, prot: 26 },
+        { desc: "Polenta blanda preparada con agua/caldo casero y queso untable descremado + pechuga desmenuzada (90 g) y puré de zapallo. Postre: Durazno al natural.", kcal: 395, prot: 26 },
+        { desc: "Revuelto de zapallito y zanahoria cocida con 3 claras de huevo + arroz blanco con aceite crudo mínimo. Postre: Manzana asada.", kcal: 360, prot: 21 },
+        { desc: "Pechuga de pollo (90 g) + puré mixto de papa y anco con queso untable descremado. Postre: Compota de pera.", kcal: 380, prot: 26 },
+        { desc: "Fideos tirabuzón con zapallito pelado y calabaza cocidos + pechuga de pollo (90 g). Postre: Gelatina.", kcal: 385, prot: 26 },
+        { desc: "Pechuga de pollo (90 g) + polenta blanda con queso untable descremado y zanahoria al vapor. Postre: Compota de manzana.", kcal: 390, prot: 26 }
+      ]
+    },
+
+    post_apendicectomia: {
+      id: "post_apendicectomia",
+      nombre: "Post Apendicectomía (Alta)",
+      subtitulo: "SELECCIÓN ALIMENTARIA DE ALTA · POST APENDICECTOMÍA",
+      fuente: "Base Drive: Post Apendicectomia.doc",
+      kcalKg: [24, 28],
+      protKg: [1.1, 1.3],
+      fraccionamiento: "5 a 6 comidas livianas · Progresión digestiva",
+      criterio: "Plan de alta post apendicectomía con progresión suave de lácteos descremados, uso momentáneo de solo claras de huevo, pollo sin piel y pescado (luego carne vacuna magra), vegetales cocidos pelados sin semillas, frutas en compota/puré y sin salsas rojas.",
+      evidencia: "Recuperación Postquirúrgica Digestiva (ERAS / Dietoterapia): reintroducción progresiva de alimentos blandos, bajos en grasa y fibra insoluble, priorizando hidratación, proteínas magras para cicatrización y evitando salsas ácidas/grasas o alimentos flatulentos.",
+      recomendaciones: [
+        "Comenzar probando tolerancia con ½ taza de leche descremada (o reemplazar por yogur descremado) y quesos descremados (untable o port salut light).",
+        "Utilizar momentáneamente SOLO la clara de huevo en preparaciones (soufflés, rellenos, omelettes).",
+        "Priorizar pollo sin piel en pequeñas cantidades y pescado; luego incorporar carnes rojas magras sin grasa visible.",
+        "Consumir vegetales cocidos seleccionados (anquito, calabaza, pulpa de zapallito sin piel ni semillas, zanahoria, poca papa/batata) y 3 frutas/día en compota o puré.",
+        "Acompañar pastas/cereales con 1 cda sopera de queso untable descremado; evitar salsas rojas momentáneamente. Usar 2 cdas medianas de aceite en crudo/día."
+      ],
+      evitar: [
+        "Salsas rojas / de tomate, frituras, salteados y comidas muy grasas.",
+        "Vegetales crudos, cáscaras, semillas, legumbres y verduras flatulentas (repollo, coliflor, brócoli, cebolla cruda).",
+        "Bebidas con gas, alcohol y panificados ricos en grasa."
+      ],
+      desayunos: [
+        { desc: "Té o mate cocido con ½ taza de leche descremada (probar tolerancia) + pan blanco desecado con queso untable descremado y mermelada.", kcal: 245, prot: 9 },
+        { desc: "Yogur descremado + 3 galletitas de agua con queso port salut light.", kcal: 235, prot: 10 },
+        { desc: "Infusión con leche descremada + 4 grisines con queso untable descremado.", kcal: 240, prot: 9 },
+        { desc: "Té con leche descremada + 2 tostadas con queso port salut light y mermelada de durazno.", kcal: 250, prot: 10 },
+        { desc: "Yogur descremado + pan fresco o desecado con queso untable descremado.", kcal: 245, prot: 10 },
+        { desc: "Mate cocido con leche descremada + galletitas de agua con queso untable descremado.", kcal: 235, prot: 9 },
+        { desc: "Té con leche descremada + tostadas con queso port salut light y mermelada.", kcal: 250, prot: 10 }
+      ],
+      mediaManana: [
+        { desc: "Compota de manzana pelada.", kcal: 90, prot: 0 },
+        { desc: "Compota de pera pelada + gelatina.", kcal: 105, prot: 2 },
+        { desc: "Puré de banana madura chica.", kcal: 95, prot: 1 },
+        { desc: "Durazno pelado en compota o licuado.", kcal: 90, prot: 1 },
+        { desc: "Yogur descremado chico.", kcal: 95, prot: 5 },
+        { desc: "Compota de damasco o manzana.", kcal: 90, prot: 1 },
+        { desc: "Gelatina + pera en compota.", kcal: 100, prot: 2 }
+      ],
+      almuerzos: [
+        { desc: "Pollo sin piel al horno suave (porción chica, 100 g) + puré de anquito y zanahoria con aceite crudo. Postre: Compota de manzana.", kcal: 400, prot: 27 },
+        { desc: "Filete de merluza al vapor/horno (120 g) + arroz blanco con 1 cda queso untable descremado y aceite crudo. Postre: Compota de pera.", kcal: 420, prot: 27 },
+        { desc: "Tallarines o ravioles de ricota/pollo (SIN salsa roja) con 1 cda queso untable descremado + zapallito pelado sin semillas cocido. Postre: Gelatina.", kcal: 440, prot: 22 },
+        { desc: "Pollo desmenuzado tierno (100 g) + polenta blanda con queso port salut light y puré de calabaza. Postre: Durazno en compota.", kcal: 425, prot: 28 },
+        { desc: "Soufflé de zapallito pelado y zanahoria con claras de huevo (2 claras) y queso descremado + arroz blanco. Postre: Puré de manzana.", kcal: 390, prot: 20 },
+        { desc: "Carne vacuna magra (si tolera bien, 100 g) al horno suave + puré de calabaza y poca papa con aceite crudo. Postre: Compota de pera.", kcal: 415, prot: 27 },
+        { desc: "Pescado al horno suave (120 g) + avena o arroz blanco con queso untable descremado y zanahoria cocida. Postre: Banana pisada.", kcal: 420, prot: 27 }
+      ],
+      meriendas: [
+        { desc: "Té con leche descremada + galletitas de agua con queso untable descremado.", kcal: 225, prot: 8 },
+        { desc: "Yogur descremado + 2 tostadas con mermelada.", kcal: 225, prot: 8 },
+        { desc: "Mate cocido con leche descremada + 4 grisines con queso port salut light.", kcal: 240, prot: 10 },
+        { desc: "Flan light casero + 1 tostada.", kcal: 195, prot: 7 },
+        { desc: "Té con leche descremada + pan desecado con queso untable descremado.", kcal: 230, prot: 9 },
+        { desc: "Yogur descremado + galletitas de agua.", kcal: 215, prot: 8 },
+        { desc: "Infusión con leche descremada + tostadas con queso port salut light.", kcal: 240, prot: 10 }
+      ],
+      colaciones: [
+        { desc: "Gelatina a gusto.", kcal: 35, prot: 2 },
+        { desc: "Compota de pera.", kcal: 85, prot: 0 },
+        { desc: "Compota de manzana.", kcal: 85, prot: 0 },
+        { desc: "Flan light.", kcal: 100, prot: 4 },
+        { desc: "Durazno en compota.", kcal: 85, prot: 1 },
+        { desc: "Gelatina.", kcal: 35, prot: 2 },
+        { desc: "Puré de manzana o pera.", kcal: 85, prot: 0 }
+      ],
+      cenas: [
+        { desc: "Omelette de 2–3 claras de huevo con queso port salut light + puré de calabaza y zapallito pelado. Postre: Compota de manzana.", kcal: 345, prot: 22 },
+        { desc: "Pollo sin piel al vapor (100 g) + arroz blanco con 1 cda queso untable descremado y aceite crudo. Postre: Gelatina.", kcal: 390, prot: 27 },
+        { desc: "Canelones suaves de pollo/calabaza con salsa blanca light (sin salsa roja) + puré de zanahoria. Postre: Compota de pera.", kcal: 410, prot: 24 },
+        { desc: "Merluza al horno suave (120 g) + puré de anquito y poca batata con aceite crudo. Postre: Durazno en compota.", kcal: 385, prot: 27 },
+        { desc: "Polenta blanda con queso untable descremado + soufflé de zanahoria con claras de huevo. Postre: Flan light.", kcal: 380, prot: 19 },
+        { desc: "Pollo tierno desmenuzado (100 g) + zapallito pelado sin semillas y calabaza al horno con aceite crudo. Postre: Compota de manzana.", kcal: 365, prot: 27 },
+        { desc: "Pescado al vapor (120 g) + fideos finos con queso untable descremado (sin salsa roja). Postre: Gelatina.", kcal: 405, prot: 27 }
+      ]
+    },
+
+    rica_en_fibras: {
+      id: "rica_en_fibras",
+      nombre: "Rica en Fibras (Constipación / Hemorroidectomía)",
+      subtitulo: "SELECCIÓN ALIMENTARIA DE ALTA · RICA EN FIBRAS",
+      fuente: "Base Drive: Rica en Fibras (hemorroidectomía, fisura, constipación)",
+      kcalKg: [24, 28],
+      protKg: [1.0, 1.3],
+      fraccionamiento: "6 comidas diarias + ~3 litros de líquido",
+      criterio: "Alimentación rica en fibra soluble e insoluble (vegetales crudos y cocidos con cáscara, frutas enteras con cáscara, cereales integrales, salvado, avena y semillas remojadas) acompañada de alta hidratación (~3 L/día) para estimular el tránsito intestinal y lograr deposiciones blandas.",
+      evidencia: "Dietoterapia en Constipación / Post-Hemorroidectomía / Fisura Anal: aporte de 25–35 g/día de fibra alimentaria con ingesta hídrica abundante (2,5–3 L/día) y fraccionamiento en 6 tomas para activar el reflejo gastrocólico y evitar esfuerzo evacuatorio.",
+      recomendaciones: [
+        "Realizar 6 comidas bien fraccionadas durante el día para estimular el tránsito intestinal.",
+        "Consumir abundante líquido (aproximadamente 3 litros diarios: agua, jugos de fruta sin colar, caldos caseros) para mantener la hidratación del bolo fecal.",
+        "Consumir frutas (3/día: ciruelas, kiwi, mandarina, naranja, pomelo, manzana con cáscara, uvas, frutillas, higos) y verduras con cáscara y crudas siempre que sea posible.",
+        "Elegir panes, galletitas y cereales integrales/de salvado; incorporar avena y semillas (chía, sésamo, salvado) previamente remojadas, y frutas desecadas hidratadas.",
+        "Tomar jugos de frutas sin colar y fríos en ayunas como estímulo natural del intestino. Usar 1 cda sopera de aceite crudo en almuerzo y otra en cena."
+      ],
+      evitar: [
+        "Quesos duros o secos y exceso de alimentos astringentes (banana verde, manzana sin cáscara, arroz blanco refinado).",
+        "Panificados y cereales refinados, frituras y legumbres por el momento (según tolerancia a gases).",
+        "Alcohol, gaseosas, jugos artificiales y café solo."
+      ],
+      desayunos: [
+        { desc: "Jugo de naranja exprimido sin colar frío + 1 taza de leche entera con mate cocido + 2 rodajas de pan integral/salvado con semillas remojadas y queso untable.", kcal: 360, prot: 13 },
+        { desc: "Yogur entero (200 g) con 3 cdas de avena, ciruelas hidratadas y 1 cda de semillas de chía remojadas + 1 tostada de salvado.", kcal: 380, prot: 13 },
+        { desc: "Mate cocido con leche entera + galletitas de salvado con queso untable y mermelada + 1 kiwi con pulpa.", kcal: 345, prot: 11 },
+        { desc: "Licuado sin colar de naranja y frutillas + pan integral con queso semiblando y semillas de sésamo remojadas.", kcal: 350, prot: 12 },
+        { desc: "Leche entera con mate cocido + 2 tostadas de pan de salvado con queso untable + 2 ciruelas frescas.", kcal: 355, prot: 12 },
+        { desc: "Yogur entero con avena, manzana con cáscara picada y semillas remojadas.", kcal: 340, prot: 11 },
+        { desc: "Mate cocido con leche entera + pan integral con queso untable y mermelada + 1 mandarina entera.", kcal: 350, prot: 11 }
+      ],
+      mediaManana: [
+        { desc: "1 kiwi o 2 ciruelas frescas + vaso grande de agua.", kcal: 95, prot: 1 },
+        { desc: "Yogur entero con 2 cdas de avena y fruta con cáscara.", kcal: 210, prot: 8 },
+        { desc: "1 naranja o pomelo entero (con hollejos).", kcal: 85, prot: 1 },
+        { desc: "Ciruelas pasas hidratadas (4 u) con su agua de remojo.", kcal: 110, prot: 1 },
+        { desc: "1 manzana entera CON cáscara.", kcal: 90, prot: 0 },
+        { desc: "Frutillas o uvas con piel (1 compotera).", kcal: 95, prot: 1 },
+        { desc: "Yogur bebible entero con 1 cda de chía remojada.", kcal: 195, prot: 8 }
+      ],
+      almuerzos: [
+        { desc: "Pollo sin piel al horno (130 g) + ensalada cruda de lechuga, tomate con cáscara y zanahoria rallada + ½ plato de arroz integral con 1 cda sopera de aceite crudo. Postre: 2 ciruelas.", kcal: 540, prot: 36 },
+        { desc: "Merluza al horno (140 g) + acelga y zapallito verde con cáscara al vapor + ensalada de remolacha rallada con aceite crudo. Postre: 1 naranja.", kcal: 480, prot: 34 },
+        { desc: "Tarta integral de espinaca, ricota/queso untable y huevo + ensalada cruda de hojas verdes y tomate con aceite crudo. Postre: 1 kiwi.", kcal: 510, prot: 25 },
+        { desc: "Carne vacuna magra a la parrilla/horno (120 g) + ½ plato de fideos integrales con salsa natural de tomate y verduras + aceite crudo. Postre: Frutillas.", kcal: 550, prot: 35 },
+        { desc: "Pollo estofado suave con calabaza, zanahoria y zucchini con cáscara + ensalada de lechuga y tomate con aceite crudo. Postre: Mandarina.", kcal: 500, prot: 34 },
+        { desc: "Atún al natural (1 lata) en ensalada completa de arroz integral, tomate, zanahoria, lechuga y semillas remojadas con aceite crudo. Postre: Manzana con cáscara.", kcal: 520, prot: 32 },
+        { desc: "Empanadas integrales de pollo y verduras (2 u) + ensalada abundante cruda de espinaca, remolacha y tomate con aceite crudo. Postre: Uvas.", kcal: 530, prot: 28 }
+      ],
+      meriendas: [
+        { desc: "Mate cocido con leche entera + 2 tostadas de pan integral/salvado con queso untable.", kcal: 280, prot: 11 },
+        { desc: "Yogur entero con avena y frutillas.", kcal: 260, prot: 9 },
+        { desc: "Licuado de frutas sin colar + galletitas de salvado con queso untable.", kcal: 290, prot: 8 },
+        { desc: "Mate cocido con leche entera + pan de salvado con mermelada y semillas remojadas.", kcal: 275, prot: 10 },
+        { desc: "Yogur firme entero + 1 manzana con cáscara + 2 galletitas de salvado.", kcal: 285, prot: 9 },
+        { desc: "Infusión con leche entera + pan integral con queso semiblando.", kcal: 280, prot: 12 },
+        { desc: "Mate cocido con leche + tostadas integrales con queso untable y ciruelas hidratadas.", kcal: 290, prot: 11 }
+      ],
+      colaciones: [
+        { desc: "1 mandarina o naranja entera.", kcal: 80, prot: 1 },
+        { desc: "Compota de ciruelas desecadas hidratadas con su jugo.", kcal: 115, prot: 1 },
+        { desc: "1 kiwi.", kcal: 65, prot: 1 },
+        { desc: "Manzana con cáscara.", kcal: 90, prot: 0 },
+        { desc: "Yogur chico con 1 cda de salvado remojado.", kcal: 135, prot: 6 },
+        { desc: "Uvas o frutillas.", kcal: 90, prot: 1 },
+        { desc: "2 higos o ciruelas frescas.", kcal: 95, prot: 1 }
+      ],
+      cenas: [
+        { desc: "Omelette de 1 huevo y 2 claras con espinaca y queso untable + berenjena y calabaza asadas con cáscara y 1 cda aceite crudo. Postre: 1 kiwi.", kcal: 440, prot: 24 },
+        { desc: "Pollo al vapor/horno (120 g) + ensalada cruda de lechuga, tomate y zanahoria + polenta (½ plato) con aceite crudo. Postre: 2 ciruelas.", kcal: 490, prot: 34 },
+        { desc: "Terrina de acelga, zapallito y remolacha con huevo y queso semiblando + ensalada verde con aceite crudo. Postre: Mandarina.", kcal: 430, prot: 21 },
+        { desc: "Merluza al horno (130 g) + verduras asadas con cáscara (zucchini, berenjena, zanahoria, calabaza) con aceite crudo. Postre: Manzana con cáscara.", kcal: 450, prot: 32 },
+        { desc: "Carne magra al horno (110 g) + ensalada completa cruda y cocida con semillas remojadas y aceite crudo. Postre: Frutillas.", kcal: 470, prot: 32 },
+        { desc: "Soufflé de espinaca y zanahoria con huevo y queso untable + 1 porción chica de pollo. Postre: Naranja.", kcal: 455, prot: 31 },
+        { desc: "Tallarines integrales (½ plato) con vegetales salteados al vapor (zapallito, tomate, berenjena) y queso untable + aceite crudo. Postre: Ciruelas hidratadas.", kcal: 465, prot: 18 }
+      ]
+    },
+
+    gastrostomia_licuado: {
+      id: "gastrostomia_licuado",
+      nombre: "Gastrostomía · Licuado Artesanal (2000 kcal)",
+      subtitulo: "LICUADO PARA ALIMENTACIÓN POR GASTROSTOMÍA · 6 TOMAS",
+      fuente: "Base Drive: gastrostomia 2000.docx",
+      kcalKg: [28, 32],
+      protKg: [1.2, 1.5],
+      fraccionamiento: "6 tomas de ~250 cc por jeringa de 60 cc (8, 10, 13, 16, 18 y 22 hs)",
+      criterio: "Plan de alimentación artesanal licuada para pasaje por gastrostomía (GTT), organizada en 2 preparaciones diarias (Licuado de Frutas con leche y suplemento en polvo dividido en 4 tomas + Licuado de Carne y verduras dividido en 2 tomas), garantizando textura fluida homogénea e higiene estricta.",
+      evidencia: "Soporte Nutricional Domiciliario por Gastrostomía: administración en bolos lentos con jeringa de 60 cc, posición semisentada a 45° durante y 40 min posteriores, lavado de sonda con 20 cc de agua hervida tibia antes y después de cada toma, y descarte diario para seguridad microbiológica.",
+      recomendaciones: [
+        "Realizar las 2 preparaciones una vez al día: entibiar la leche/caldo, licuar hasta textura completamente líquida y colar si hace falta.",
+        "Pasar lentamente con jeringa de 60 cc. Levantar SIEMPRE la cabecera de la cama a 45° durante la administración y hasta 40 minutos después.",
+        "Antes y después de cada toma, pasar 20 cc de agua hervida tibia para mantener la sonda permeable.",
+        "Lavar la jeringa luego de cada uso, hervirla 3 a 5 minutos y guardarla tapada en heladera. Conservar el licuado en heladera tapado y entibiar solo la porción a pasar a baño maría.",
+        "NO usar preparaciones del día anterior. Pasar diariamente jugo de 1 naranja exprimida colada y agua a demanda (lejos de las comidas); si se constipa, pasar licuado colado de ciruelas desecadas bien hervidas."
+      ],
+      evitar: [
+        "Administrar con el paciente acostado (siempre cabecera a 45°).",
+        "Pasar preparaciones con grumos, fibras sin colar, muy frías o muy calientes.",
+        "Reutilizar licuados preparados el día anterior o mezclar medicación sin indicación médica."
+      ],
+      desayunos: Array(7).fill({ desc: "08:00 hs · Toma 1 (250 cc) del Licuado de Frutas [Base diaria para 4 tomas: leche entera/yogur bebible 600 cc + agua hervida tibia 100 cc + banana 300 g + manzana cocida/pera/durazno 300 g + 2 cdas aceite + 3 medidas Ensure/suplemento en polvo]. Lavar sonda con 20 cc agua antes y después.", kcal: 300, prot: 11 }),
+      mediaManana: Array(7).fill({ desc: "10:00 hs · Toma 2 (250 cc) del Licuado de Frutas entibiado a baño maría + 20 cc agua hervida tibia antes y después. (Lejos de comidas: jugo colado de 1 naranja exprimida).", kcal: 300, prot: 11 }),
+      almuerzos: Array(7).fill({ desc: "13:00 hs · Toma 1 (250 cc) del Licuado de Carne y Verduras [Base diaria para 2 tomas: caldo de verduras 600 cc + carne cocida bien molida (pollo/vaca/pescado) 300 g + verduras cocidas (calabacín, zanahoria, zapallito, espinaca/remolacha) 500 g + 2 tazas arroz/puré/cabello de ángel + 2 cdas queso rallado + 3 cdas aceite]. Lavar con 20 cc agua.", kcal: 420, prot: 34 }),
+      meriendas: Array(7).fill({ desc: "16:00 hs · Toma 3 (250 cc) del Licuado de Frutas entibiado a baño maría + 20 cc agua hervida tibia antes y después.", kcal: 300, prot: 11 }),
+      colaciones: Array(7).fill({ desc: "18:00 hs · Toma 4 (250 cc) del Licuado de Frutas entibiado a baño maría + hidratación con agua hervida tibia a demanda.", kcal: 300, prot: 11 }),
+      cenas: Array(7).fill({ desc: "22:00 hs · Toma 2 (250 cc) del Licuado de Carne y Verduras entibiado a baño maría + 20 cc agua hervida tibia antes y después. Descartar sobrantes al final del día.", kcal: 420, prot: 34 })
     }
   },
 

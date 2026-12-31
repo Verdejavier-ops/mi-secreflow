@@ -509,6 +509,7 @@ window.FacturacionModule = (() => {
       b.classList.toggle("active", b.dataset.factmode === mode);
     });
     document.getElementById("factSubRegistro").style.display = mode === "registro" ? "block" : "none";
+    document.getElementById("factSubPresupuestos").style.display = mode === "presupuestos" ? "block" : "none";
     document.getElementById("factSubCruce").style.display = mode === "cruce" ? "block" : "none";
   }
 
@@ -675,17 +676,28 @@ window.FacturacionModule = (() => {
     App.toast("Registro eliminado");
   }
 
+  function safeIso(val) {
+    if (!val) return "";
+    if (window.App && App.toIsoDate) return App.toIsoDate(val);
+    return String(val);
+  }
+
   function calcDaysBetween(startIso, endIso) {
-    if (!startIso) return 1;
-    const s = new Date(startIso + "T00:00:00");
-    const e = new Date((endIso || todayISO()) + "T00:00:00");
+    const sIso = safeIso(startIso);
+    const eIso = safeIso(endIso) || todayISO();
+    if (!sIso) return 1;
+    const s = new Date(sIso + "T00:00:00");
+    const e = new Date(eIso + "T00:00:00");
+    if (isNaN(s.getTime()) || isNaN(e.getTime())) return 1;
     const diff = Math.floor((e - s) / (1000 * 60 * 60 * 24)) + 1;
     return Math.max(1, diff);
   }
 
   function formatIsoAR(iso) {
-    if (!iso) return "—";
-    const [y, m, d] = iso.split("-");
+    const clean = safeIso(iso);
+    if (!clean) return "—";
+    const [y, m, d] = clean.split("-");
+    if (!y || !m || !d) return clean;
     return `${d}/${m}/${y}`;
   }
 
@@ -1094,5 +1106,5 @@ Extraé TODOS los pacientes que aparezcan y devolvé SOLO un JSON válido (sin m
     }
   }
 
-  return { init, getLastSummary, setFechaFinHoy, updateFechaFin, deleteRegistro, editRegistro, openBudgetFor, confirmPhotoPatients, refresh: renderRegistro };
+  return { init, getLastSummary, switchFactMode, setFechaFinHoy, updateFechaFin, deleteRegistro, editRegistro, openBudgetFor, confirmPhotoPatients, refresh: renderRegistro };
 })();

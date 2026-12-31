@@ -319,9 +319,23 @@ window.PlanesModule = (() => {
       detected.push("VGS A");
     }
 
-    // 6) Perfil Dietoterápico automático
+    // 6) Perfil Dietoterápico automático (incluye tus 7 Dietas de Alta del Drive)
     const perfilSel = document.getElementById("pPerfil");
-    if (/semiliquido|liquido|licuado/.test(norm)) {
+    if (/gastrostomia|\bgtt\b/.test(norm)) {
+      perfilSel.value = "gastrostomia_licuado";
+    } else if (/pancreatitis/.test(norm)) {
+      perfilSel.value = "pancreatitis_leve";
+    } else if (/diverticul/.test(norm)) {
+      perfilSel.value = "diverticulitis";
+    } else if (/apendicect/.test(norm)) {
+      perfilSel.value = "post_apendicectomia";
+    } else if (/rica\s+en\s+fibras?|hemorroid|fisura|constipaci/.test(norm)) {
+      perfilSel.value = "rica_en_fibras";
+    } else if (/adecuada\s+gastro|gastrointestinal|gastritis|reflujo/.test(norm)) {
+      perfilSel.value = "adecuada_gi";
+    } else if (/insuficiencia\s+renal|\berc\b|renal/.test(norm)) {
+      perfilSel.value = "renal_alta";
+    } else if (/semiliquido|liquido|licuado/.test(norm)) {
       perfilSel.value = "semiliquido";
     } else if (/semisolido|procesado|papilla/.test(norm)) {
       perfilSel.value = "semisolido";

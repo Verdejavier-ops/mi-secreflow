@@ -82,6 +82,23 @@ window.App = (() => {
     }
   }
 
+  function toIsoDate(val) {
+    if (!val) return "";
+    const s = String(val).trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+    const isoMatch = s.match(/^(\d{4}-\d{2}-\d{2})T/);
+    if (isoMatch) return isoMatch[1];
+    const arMatch = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+    if (arMatch) return `${arMatch[3]}-${arMatch[2].padStart(2, "0")}-${arMatch[1].padStart(2, "0")}`;
+    // Limpiar paréntesis de zona horaria en español ej. "(hora estándar de Argentina)" que Safari rechaza
+    const cleaned = s.replace(/\s*\([^)]*\)\s*/g, " ").trim();
+    const d = new Date(cleaned);
+    if (!isNaN(d.getTime())) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+    return "";
+  }
+
   async function syncFromCloud(showMsg = true) {
     const url = getCloudUrl();
     if (!url) {
@@ -96,7 +113,8 @@ window.App = (() => {
 
       const d = json.data || {};
       if (Array.isArray(d.stock)) {
-        localStorage.setItem("secreflow_stock_enteral_v1", JSON.stringify(d.stock));
+        const cleanStock = d.stock.map(it => ({ ...it, vencimiento: toIsoDate(it.vencimiento) }));
+        localStorage.setItem("secreflow_stock_enteral_v1", JSON.stringify(cleanStock));
       }
       if (Array.isArray(d.planes)) {
         localStorage.setItem("secreflow_planes_history_v1", JSON.stringify(d.planes));
@@ -105,13 +123,23 @@ window.App = (() => {
         localStorage.setItem("secreflow_facturacion_last_v1", JSON.stringify(d.facturacion));
       }
       if (Array.isArray(d.registro)) {
-        localStorage.setItem("secreflow_facturacion_registro_v1", JSON.stringify(d.registro));
+        const cleanReg = d.registro.map(r => ({
+          ...r,
+          fechaInicio: toIsoDate(r.fechaInicio),
+          fechaFin: toIsoDate(r.fechaFin)
+        }));
+        localStorage.setItem("secreflow_facturacion_registro_v1", JSON.stringify(cleanReg));
       }
       if (Array.isArray(d.precios) && d.precios.length) {
         localStorage.setItem("secreflow_precios_productos_v1", JSON.stringify(d.precios));
       }
       if (Array.isArray(d.pedidos)) {
-        localStorage.setItem("secreflow_pedidos_historial_v1", JSON.stringify(d.pedidos));
+        const cleanPed = d.pedidos.map(p => ({
+          ...p,
+          fechaInicio: toIsoDate(p.fechaInicio),
+          fechaFin: toIsoDate(p.fechaFin)
+        }));
+        localStorage.setItem("secreflow_pedidos_historial_v1", JSON.stringify(cleanPed));
       }
       if (d.profile) {
         localStorage.setItem(PROFILE_KEY, JSON.stringify({ ...getProfile(), ...d.profile }));
@@ -237,7 +265,7 @@ window.App = (() => {
 
   function exportBackup() {
     const payload = {
-      app: "Mi SecreFlow",
+      app: "miSecre flow",
       exportedAt: new Date().toISOString(),
       profile: getProfile(),
       planes: JSON.parse(localStorage.getItem("secreflow_planes_history_v1") || "[]"),
@@ -437,5 +465,5 @@ window.App = (() => {
     return result;
   }
 
-  return { navigate, getProfile, getGeminiKey, openSettings, refreshDashboard, printView, downloadFile, toast, syncFromCloud, pushToCloud, parseClinicSystemText };
+  return { navigate, getProfile, getGeminiKey, openSettings, refreshDashboard, printView, downloadFile, toast, syncFromCloud, pushToCloud, parseClinicSystemText, toIsoDate };
 })();
