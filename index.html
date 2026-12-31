@@ -6,12 +6,15 @@
   <meta name="theme-color" content="#0f766e" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Mi SecreFlow" />
-  <title>Mi SecreFlow · Secretaria de Nutrición Clínica</title>
+  <meta name="apple-mobile-web-app-title" content="miSecre Flow" />
+  <title>miSecre Flow · Secretaria de Nutrición Clínica</title>
   <link rel="icon" type="image/png" href="assets/logo-secreflow.png?v=3" />
   <link rel="apple-touch-icon" href="assets/logo-secreflow.png?v=3" />
-  <link rel="manifest" href="manifest.json" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="manifest" href="manifest.json?v=7" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=7" />
   <!-- PDF.js para lectura privada de PDFs de Facturación 100% en el navegador -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
   <!-- Tesseract.js para OCR de fotos sin API key -->
@@ -22,7 +25,7 @@
     <!-- Sidebar Desktop / iPad Landscape -->
     <aside class="sidebar">
       <div class="brand brand-large">
-        <img src="assets/logo-secreflow.png?v=3" alt="Secre Flow · By Criteria · Lic. Javier Verde" class="brand-logo-full" />
+        <img src="assets/logo-secreflow.png?v=4" alt="miSecre Flow · By Criteria · Lic. Javier Verde" class="brand-logo-full" />
       </div>
 
       <nav class="nav-list">
@@ -33,10 +36,7 @@
           <span class="nav-emoji">🥗</span> Planes Alimentarios
         </button>
         <button class="nav-btn" data-view="facturacion">
-          <span class="nav-emoji">🧾</span> Soporte y Facturación
-        </button>
-        <button class="nav-btn" data-view="presupuestos">
-          <span class="nav-emoji">💰</span> Pedidos y Presupuestos
+          <span class="nav-emoji">🩺</span> Soporte Nutricional
         </button>
         <button class="nav-btn" data-view="stock">
           <span class="nav-emoji">📦</span> Stock Enteral
@@ -61,9 +61,9 @@
     <!-- Mobile Header -->
     <header class="mobile-header">
       <div style="display:flex; align-items:center; gap:10px;">
-        <img src="assets/logo-secreflow.png?v=3" alt="Secre Flow" class="mobile-logo-large" />
+        <img src="assets/logo-secreflow.png?v=4" alt="miSecre Flow" class="mobile-logo-large" />
         <div>
-          <strong style="font-size:16px;display:block;line-height:1.1;">Secre Flow</strong>
+          <strong style="font-size:16px;display:block;line-height:1.1;">miSecre Flow</strong>
           <span style="font-size:11px;color:var(--text-light);">by Criteria · Lic. Javier Verde</span>
         </div>
       </div>
@@ -77,7 +77,7 @@
       <section id="view-dashboard" class="view active">
         <div class="page-header">
           <div>
-            <h2>Hola, <span id="dashProfName">Lic. Javier Verde</span></h2>
+            <h2>miSecre <span style="color:var(--primary);">Flow</span> · <span id="dashProfName">Lic. Javier Verde</span></h2>
             <p>Tu secretaria digital lista en Mac, iPad y celular. Elegí con qué actividad arrancar hoy.</p>
           </div>
           <div class="header-actions">
@@ -94,10 +94,10 @@
           </div>
 
           <div class="pillar-card" onclick="App.navigate('facturacion')">
-            <div class="pillar-icon blue">🧾</div>
-            <h3>2. Registro de Pacientes con Soporte y Control de Facturación</h3>
-            <p>Llevá tu registro de pacientes con soporte (NE/NP, diagnóstico, obra social, cama, foto) y cruzá el PDF de liquidación contra tus registros o evoluciones.</p>
-            <span class="pillar-cta">Abrir registro y facturación →</span>
+            <div class="pillar-icon blue">🩺</div>
+            <h3>2. Soporte Nutricional</h3>
+            <p>Todo en un mismo lugar: <strong>Registro de Pacientes</strong> (NE/NP, pegado del sistema, foto), <strong>Pedidos y Presupuestos (+30% y prórrogas)</strong> y <strong>Control de Facturación</strong>.</p>
+            <span class="pillar-cta">Abrir soporte nutricional →</span>
           </div>
 
           <div class="pillar-card" onclick="App.navigate('stock')">
@@ -106,17 +106,6 @@
             <p>Dictá o escribí tus fórmulas enterales disponibles: SecreFlow las clasifica por tipo dietoterápico y las ordena automáticamente por fecha de vencimiento (FEFO).</p>
             <span class="pillar-cta">Gestionar stock →</span>
           </div>
-        </div>
-
-        <div class="pillar-card" onclick="App.navigate('presupuestos')" style="margin-bottom:20px; flex-direction:row; align-items:center; justify-content:space-between; flex-wrap:wrap;">
-          <div style="display:flex; align-items:center; gap:14px;">
-            <div class="pillar-icon teal">💰</div>
-            <div>
-              <h3>4. Pedidos a Obra Social y Presupuestos (+30% automático)</h3>
-              <p style="margin-top:2px;">Generá presupuestos y pedidos de soporte nutricional (fórmula + set de infusión + honorarios) con tu base de precios actualizada.</p>
-            </div>
-          </div>
-          <span class="pillar-cta">Armar pedido / presupuesto →</span>
         </div>
 
         <div class="grid-4" style="margin-bottom:20px;">
@@ -262,13 +251,24 @@
             <div class="form-group">
               <label>Tipo de Plan Base (de tu base de datos)</label>
               <select id="pPerfil">
-                <option value="hiperproteico">Hiperproteico (Base: Menu Hiperproteico)</option>
-                <option value="hipercalorico_hiperproteico">Hipercalórico + Hiperproteico (Base: Menú Mirta + Hiperproteico)</option>
-                <option value="semisolido">Semisólido / Procesado (Base: Plan Cappelletti 1600 kcal)</option>
-                <option value="semiliquido">Líquido / Semilíquido Completo (Base: Plan Semilíquido)</option>
-                <option value="blando_bajo_residuos">Blando / Bajo en Residuos (Base: Plan Santomero)</option>
-                <option value="diabetico">Control Glucémico / Diabetes (Guías ADA/SAD)</option>
-                <option value="hiposodico">Hiposódico / Cardioprotector DASH (Guías AHA/SAC)</option>
+                <optgroup label="Planes Clínicos y Consistencias">
+                  <option value="hiperproteico">Hiperproteico (Base: Menu Hiperproteico)</option>
+                  <option value="hipercalorico_hiperproteico">Hipercalórico + Hiperproteico (Base: Menú Mirta + Hiperproteico)</option>
+                  <option value="semisolido">Semisólido / Procesado (Base: Plan Cappelletti 1600 kcal)</option>
+                  <option value="semiliquido">Líquido / Semilíquido Completo (Base: Plan Semilíquido)</option>
+                  <option value="blando_bajo_residuos">Blando / Bajo en Residuos (Base: Plan Santomero)</option>
+                  <option value="gastrostomia_licuado">Gastrostomía · Licuado Artesanal 2000 kcal (Base Drive)</option>
+                </optgroup>
+                <optgroup label="Dietas de Alta Hospitalaria (Tu Drive)">
+                  <option value="adecuada_gi">Adecuada Gastrointestinal (Alta · Base Drive)</option>
+                  <option value="diverticulitis">Diverticulitis 1° Etapa (Alta · Base Drive)</option>
+                  <option value="pancreatitis_leve">Pancreatitis Leve · Transitorio Hipograso (Alta · Base Drive)</option>
+                  <option value="post_apendicectomia">Post Apendicectomía (Alta · Base Drive)</option>
+                  <option value="rica_en_fibras">Rica en Fibras · Hemorroidectomía / Constipación (Base Drive)</option>
+                  <option value="renal_alta">Insuficiencia Renal (Alta · Base Drive)</option>
+                  <option value="diabetico">Control Glucémico / Diabetes (Guías ADA/SAD)</option>
+                  <option value="hiposodico">Hiposódico / Cardioprotector DASH (Guías AHA/SAC)</option>
+                </optgroup>
               </select>
             </div>
 
@@ -367,27 +367,25 @@
         </div>
       </section>
 
-      <!-- ==================== VISTA 3: REGISTRO DE PACIENTES CON SOPORTE Y CONTROL DE FACTURACIÓN ==================== -->
+      <!-- ==================== VISTA 3: SOPORTE NUTRICIONAL (REGISTRO + PRESUPUESTOS + FACTURACIÓN) ==================== -->
       <section id="view-facturacion" class="view">
         <div class="page-header no-print">
           <div>
-            <h2>🧾 Registro de Pacientes con Soporte y Control de Facturación</h2>
-            <p>Llevá el registro de tus pacientes con soporte nutricional (NE / NP, diagnóstico, cama, fechas) y corroborá tu facturación.</p>
+            <h2>🩺 Soporte Nutricional</h2>
+            <p>Registro de pacientes, pedidos/presupuestos para obras sociales (+30% y prórrogas) y control de facturación.</p>
           </div>
           <div class="header-actions">
             <button class="btn btn-secondary" id="btnPrintFact">🖨️ Imprimir / PDF</button>
           </div>
         </div>
 
-        <!-- Selector de Sub-módulo -->
+        <!-- Selector de Sub-módulo dentro de Soporte Nutricional -->
         <div class="card no-print" style="padding:12px 16px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
           <div class="tabs" id="factModeTabs">
-            <button type="button" class="tab-btn active" data-factmode="registro">📋 Registro de Pacientes con Soporte (<span id="regCountBadge">0</span>)</button>
-            <button type="button" class="tab-btn" data-factmode="cruce">🔍 Control de Facturación (Cruce PDFs)</button>
+            <button type="button" class="tab-btn active" data-factmode="registro">📋 Registro de Pacientes (<span id="regCountBadge">0</span>)</button>
+            <button type="button" class="tab-btn" data-factmode="presupuestos">💰 Pedidos y Presupuestos</button>
+            <button type="button" class="tab-btn" data-factmode="cruce">🔍 Control de Facturación</button>
           </div>
-          <span style="font-size:12.5px; color:var(--text-muted);">
-            Podés cruzar tu <strong>Registro de Pacientes con Soporte</strong> directo contra el PDF de liquidación.
-          </span>
         </div>
 
         <!-- ===== SUB-VISTA A: REGISTRO PROPIO DE PACIENTES ===== -->
@@ -663,32 +661,21 @@
             </div>
           </div>
         </div>
-      </section>
 
-      <!-- ==================== VISTA 4: PEDIDOS OBRA SOCIAL Y PRESUPUESTOS ==================== -->
-      <section id="view-presupuestos" class="view">
-        <div class="page-header no-print">
-          <div>
-            <h2>💰 Pedidos a Obra Social y Presupuestos</h2>
-            <p>Generá pedidos y presupuestos de soporte nutricional con cálculo automático del <strong>+30%</strong> sobre tu base de precios.</p>
+        <!-- ===== SUB-VISTA C: PEDIDOS A OBRA SOCIAL Y PRESUPUESTOS ===== -->
+        <div id="factSubPresupuestos" style="display:none;">
+          <div class="no-print" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+            <div class="tabs" id="preModeTabs">
+              <button type="button" class="tab-btn active" data-premode="generador">📄 Pedido / Presupuesto</button>
+              <button type="button" class="tab-btn" data-premode="historial">📚 Historial y Prórrogas (<span id="preHistCount">0</span>)</button>
+              <button type="button" class="tab-btn" data-premode="precios">💲 Base de Precios (+30%)</button>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-soft btn-sm" id="btnSavePre">💾 Guardar Pedido</button>
+              <button class="btn btn-secondary btn-sm" id="btnCopyPreText">📋 Copiar texto</button>
+              <button class="btn btn-primary btn-sm" id="btnPrintPre">🖨️ Imprimir / PDF</button>
+            </div>
           </div>
-          <div class="header-actions">
-            <button class="btn btn-soft" id="btnSavePre">💾 Guardar Pedido</button>
-            <button class="btn btn-secondary" id="btnCopyPreText">📋 Copiar texto</button>
-            <button class="btn btn-primary" id="btnPrintPre">🖨️ Imprimir / Guardar PDF</button>
-          </div>
-        </div>
-
-        <div class="card no-print" style="padding:12px 16px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
-          <div class="tabs" id="preModeTabs">
-            <button type="button" class="tab-btn active" data-premode="generador">📄 Pedido / Presupuesto</button>
-            <button type="button" class="tab-btn" data-premode="historial">📚 Historial y Prórrogas (<span id="preHistCount">0</span>)</button>
-            <button type="button" class="tab-btn" data-premode="precios">💲 Base de Precios (+30%)</button>
-          </div>
-          <span style="font-size:12.5px; color:var(--text-muted);">
-            Guardá tus pedidos para generar <strong>Prórrogas automáticas</strong> con 1 clic.
-          </span>
-        </div>
 
         <!-- SUB-VISTA A: GENERADOR DE PEDIDO / PRESUPUESTO -->
         <div id="preSubGenerador">
@@ -929,9 +916,10 @@
             </div>
           </div>
         </div>
+        </div>
       </section>
 
-      <!-- ==================== VISTA 5: STOCK ACTIVO FÓRMULAS ENTERALES ==================== -->
+      <!-- ==================== VISTA 4: STOCK ACTIVO FÓRMULAS ENTERALES ==================== -->
       <section id="view-stock" class="view">
         <div class="page-header no-print">
           <div>
@@ -1068,10 +1056,7 @@
         <span class="nav-emoji">🥗</span>Planes
       </button>
       <button data-view="facturacion">
-        <span class="nav-emoji">🧾</span>Soporte
-      </button>
-      <button data-view="presupuestos">
-        <span class="nav-emoji">💰</span>Pedidos
+        <span class="nav-emoji">🩺</span>Soporte
       </button>
       <button data-view="stock">
         <span class="nav-emoji">📦</span>Stock
@@ -1083,7 +1068,7 @@
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal">
       <div class="card-header">
-        <div class="card-title">⚙️ Configuración de Mi SecreFlow</div>
+        <div class="card-title">⚙️ Configuración de miSecre Flow</div>
         <button class="btn btn-secondary btn-sm" id="btnCloseSettings">✕</button>
       </div>
 
@@ -1132,7 +1117,7 @@
         <label>✨ API Key de Gemini (Opcional, para personalización avanzada con IA)</label>
         <input type="password" id="cfgGeminiKey" placeholder="AIza... (se guarda solo en tu dispositivo)" />
         <small style="color:var(--text-light); display:block; margin-top:4px;">
-          Sin API key, Mi SecreFlow igual genera todos los planes al instante con tu base clínica y guías ESPEN.
+          Sin API key, miSecre Flow igual genera todos los planes al instante con tu base clínica y guías ESPEN.
         </small>
       </div>
 
@@ -1160,12 +1145,12 @@
   <div class="toast" id="toast"></div>
 
   <!-- Scripts de Mi SecreFlow -->
-  <script src="js/data-planes.js"></script>
-  <script src="js/data-formulas.js"></script>
-  <script src="js/planes.js"></script>
-  <script src="js/facturacion.js"></script>
-  <script src="js/presupuestos.js"></script>
-  <script src="js/stock.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/data-planes.js?v=6"></script>
+  <script src="js/data-formulas.js?v=6"></script>
+  <script src="js/planes.js?v=6"></script>
+  <script src="js/facturacion.js?v=6"></script>
+  <script src="js/presupuestos.js?v=6"></script>
+  <script src="js/stock.js?v=6"></script>
+  <script src="js/app.js?v=6"></script>
 </body>
 </html>
